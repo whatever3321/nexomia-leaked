@@ -9,7 +9,7 @@ Notes on the Nexomia Roblox executor, version 0.5.0. Static analysis only.
 
 Short version: the module ships XOR'd with a 256-byte key that sits in plaintext inside the
 injector. Once decrypted it's ordinary C++ with RTTI, no VM and no anti-debug. The injector is the
-only obfuscated part and isn't fully solved yet.
+only obfuscated binary and isn't fully solved yet. The launcher encrypts its strings.
 
 ```
 python tools/unpack.py Bin/Nexomia.dll -o Nexomia_decrypted.dll

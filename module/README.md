@@ -96,8 +96,25 @@ CPUID `0x80000001`, the C: volume serial, computer name, the `ComputerHardwareId
 product registry values, the CPU name, and the serial of `\\.\PhysicalDrive0` via
 `IOCTL_STORAGE_QUERY_PROPERTY`.
 
-It's sent raw in both `Nexomia-Fingerprint` and `Nexomia-User-Identifier` on HTTP requests. Same
-value in both headers.
+It's sent raw. `request` puts it in both `Nexomia-Fingerprint` and `Nexomia-User-Identifier` (same
+value), `HttpGet` sends it as `Nexomia-Fingerprint`. Either way it goes to whatever host the script
+is talking to, not just the vendor.
+
+## http from scripts
+
+`request` allows GET, POST, PUT, PATCH, DELETE, HEAD and OPTIONS. The only URL check is that it
+starts with `http://` or `https://`. There's no host filtering, so scripts can reach localhost and
+the LAN, including the module's own WebSocket and the launcher's ports 3000 and 3500.
+
+Scripts can set any header, including `Cookie` and `Authorization`, and can override `User-Agent`
+(default `Nexomia.win`) and the `Roblox-Place-Id`, `Roblox-Session-Id` and `Roblox-Game-Id` headers.
+The two fingerprint headers are always added and can't be replaced.
+
+`HttpGet` / `HttpGetAsync` on `game` take no headers from the script and always send
+`User-Agent: Roblox/WinInet` plus the fingerprint.
+
+The module itself has no vendor or Roblox URLs in it, and no encrypted strings. Every URL in it
+belongs to a linked library.
 
 ## settings.json
 
