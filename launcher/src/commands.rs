@@ -7,7 +7,7 @@ pub struct Session {
     pub token: std::sync::OnceLock<String>,
 }
 
-fn check_qst(session: &Session, payload: &Value) -> Result<(), String> {
+pub fn check_qst(session: &Session, payload: &Value) -> Result<(), String> {
     let expected = session.token.get().ok_or("session not initialized")?;
     let qst = payload.get("qst").and_then(Value::as_str).ok_or("invalid token format")?;
     if qst != expected {

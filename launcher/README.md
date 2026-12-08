@@ -85,8 +85,28 @@ are also routes for an MCP server on localhost (`/mcp` and `/sse`).
 
 ## src
 
-`src/` is the Rust side of the Tauri app rebuilt from the binary: `commands.rs` (the IPC commands
-and the session check), `injector.rs` (how it spawns `Injector.exe`) and `updater.rs` (the hash-only
-update check). Function names keep the address they came from where the original name was lost, and
-command names are the obfuscated ones the frontend actually calls. Not compiled. The Next.js
-frontend isn't included since it ships as a minified bundle anyway.
+`src/` is the Rust side of the Tauri app rebuilt from disassembly plus the decrypted strings. Ghidra
+timed out on the 24 MB binary, so this is hand-lifted, not decompiler output.
+
+- `commands.rs` - the dispatcher at `0x140536930` and all 127 IPC commands. The command names are
+  the obfuscated ones the frontend calls (`m3n6o9p4` is inject, `q8r2s5t1` is execute). Every call
+  carries a session token fetched from `w5t8y2u6`.
+- `bridge.rs` - connects to the module at `ws://127.0.0.1:<roblox pid>` with tokio-tungstenite.
+- `injector.rs` - runs `Bin\Injector.exe` through `CreateProcessW` with no window.
+- `updater.rs` - pulls `sha256Injector` / `sha256Module` / `sha256Lsp` from the manifest and checks
+  downloads against them. Self-update goes through an `update.bat` started with `ShellExecuteW`.
+- `accounts.rs` - the account vault. Roblox `.ROBLOSECURITY` cookies and the BloxGen key are stored
+  ChaCha20-Poly1305 encrypted. The key comes from a 4-digit PIN through Argon2id (t=3, p=1) and then
+  HKDF-SHA256. A 4-digit PIN is 10,000 guesses, so the Argon2 cost is the only thing protecting it.
+  Cookies are wrapped with DPAPI before being written into Roblox's own cookie database.
+- `string_protection.rs` - the ChaCha20-Poly1305 string decryptor at `0x140030580`. 1,814 of the
+  2,048 sites decrypt.
+- `mcp.rs`, `settings.rs`, `roblox_versions.rs`, `protection.rs` - the MCP server (default port
+  1337), settings, Roblox version downloads and the patched `RobloxPlayerBeta.dll` handling.
+
+The binary ships a hardcoded live API key for rscripts. It's replaced with `rsc_live_<redacted>`.
+
+Unresolved parts are marked `*_unresolved` or `<unknown>`. Still missing: the Injector command-line
+layout, the bridge frame format, how the session token is generated, the vault file layout, and
+234 undecrypted strings. Not compiled. The Next.js frontend isn't included since it ships as a
+minified bundle anyway.

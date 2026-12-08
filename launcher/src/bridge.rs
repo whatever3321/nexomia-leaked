@@ -218,7 +218,7 @@ pub async fn q8r2s5t1(
     content: String,
 ) -> Result<(), String> {
     crate::commands::check_qst(&session, &serde_json::json!({ "qst": qst }))?;
-    crate::protection::check_debug_registers_0x14013bc10();
+    crate::protection::nt_get_context_thread_0x14013bc10();
     let sockets = bridges.sockets.lock().unwrap();
     let tx = sockets.get(&pid).ok_or("not connected")?;
     tx.send(build_frame_0x14024c730(&content)).map_err(|e| format!("send failed: {}", e))
