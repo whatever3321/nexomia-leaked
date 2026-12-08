@@ -8,3 +8,4 @@
 *.dll
 *.bak
 __pycache__/
+deflatten-work/

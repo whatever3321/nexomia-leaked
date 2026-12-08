@@ -10,7 +10,14 @@
    "api": "GetSystemTimePreciseAsFileTime",
    "module": "dyn",
    "store_rip": "0x140258fac",
-   "first_blk": 1869
+   "first_blk": 1869,
+   "load_sites": [
+    "0x140258fcc"
+   ],
+   "store_sites": [
+    "0x140258fac"
+   ],
+   "evidence": "observed under emulation"
   },
   "0x140310aa8": {
    "api": "GetTempPath2W",
@@ -36,71 +43,306 @@
    "store_rip": "0x140272149",
    "first_blk": 45
   },
+  "0x140312e68": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1400f68d9",
+   "store_sites": [
+    "0x1400f68d9"
+   ],
+   "load_sites": [
+    "0x1400f5a38"
+   ],
+   "store_fns": [
+    "0x1400ef250"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140312e78": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1400ffb92",
+   "store_sites": [
+    "0x1400ffb92"
+   ],
+   "load_sites": [
+    "0x1400fee19"
+   ],
+   "store_fns": [
+    "0x1400ef250"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140312e80": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1400fec58",
+   "store_sites": [
+    "0x1400fec58"
+   ],
+   "load_sites": [
+    "0x1400fdd0a"
+   ],
+   "store_fns": [
+    "0x1400ef250"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140312e90": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x14009d095",
+   "store_sites": [
+    "0x14009d095"
+   ],
+   "load_sites": [
+    "0x14009cc69"
+   ],
+   "store_fns": [
+    "0x14009cb80"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
   "0x140312e98": {
    "api": "LoadLibraryW",
    "module": "KERNEL32.DLL",
    "store_rip": "0x14014e8c3",
-   "first_blk": 96590
+   "first_blk": 96590,
+   "load_sites": [
+    "0x14014d70f"
+   ],
+   "store_sites": [
+    "0x14014e8c3"
+   ],
+   "evidence": "observed under emulation"
   },
   "0x140312ea0": {
    "api": "GetModuleHandleExW",
    "module": "KERNEL32.DLL",
    "store_rip": "0x14014fb93",
-   "first_blk": 171347
+   "first_blk": 171347,
+   "load_sites": [
+    "0x14014ec03"
+   ],
+   "store_sites": [
+    "0x14014fb93"
+   ],
+   "evidence": "observed under emulation"
   },
   "0x140312ea8": {
    "api": "GetModuleFileNameW",
    "module": "KERNEL32.DLL",
    "store_rip": "0x140152983",
-   "first_blk": 247025
+   "first_blk": 247025,
+   "load_sites": [
+    "0x1401518ea"
+   ],
+   "store_sites": [
+    "0x140152983"
+   ],
+   "evidence": "observed under emulation"
   },
   "0x140312eb0": {
    "api": "GetModuleHandleExW",
    "module": "KERNEL32.DLL",
    "store_rip": "0x1401593c6",
-   "first_blk": 322634
+   "first_blk": 322634,
+   "load_sites": [
+    "0x140158386"
+   ],
+   "store_sites": [
+    "0x1401593c6"
+   ],
+   "evidence": "observed under emulation"
   },
   "0x140312eb8": {
    "api": "CreateFileW",
    "module": "KERNEL32.DLL",
    "store_rip": "0x14015fce6",
-   "first_blk": 419659
+   "first_blk": 419659,
+   "load_sites": [
+    "0x140155684",
+    "0x14015fca5"
+   ],
+   "store_sites": [
+    "0x1401566d0",
+    "0x14015fce6"
+   ],
+   "evidence": "observed under emulation"
   },
   "0x140312ec0": {
    "api": "GetFileSizeEx",
    "module": "KERNEL32.DLL",
    "store_rip": "0x1401645ad",
-   "first_blk": 498061
+   "first_blk": 498061,
+   "load_sites": [
+    "0x1401619c8",
+    "0x140163905"
+   ],
+   "store_sites": [
+    "0x14016269a",
+    "0x1401645ad"
+   ],
+   "evidence": "observed under emulation"
+  },
+  "0x140312ec8": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x140182e07",
+   "store_sites": [
+    "0x140182e07",
+    "0x140183dee",
+    "0x140185167",
+    "0x140186147",
+    "0x1401877c7",
+    "0x140188774",
+    "0x140189ab3",
+    "0x14018aa64"
+   ],
+   "load_sites": [
+    "0x140182076",
+    "0x14018306f",
+    "0x140184294",
+    "0x1401853cd",
+    "0x140186a12",
+    "0x1401879a7",
+    "0x140188c56",
+    "0x140189d0c"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed",
+   "note": "unknown; 8 identical store sites 0x140182e07-0x14018aa64, immediately after the GetFileSizeEx slot in call order"
   },
   "0x140312ed0": {
    "api": "ReadFile",
    "module": "KERNEL32.DLL",
    "store_rip": "0x140168b23",
-   "first_blk": 3777476
+   "first_blk": 3777476,
+   "load_sites": [
+    "0x140165805",
+    "0x140167e14"
+   ],
+   "store_sites": [
+    "0x1401664f3",
+    "0x140168b23"
+   ],
+   "evidence": "observed under emulation"
+  },
+  "0x140312ed8": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x140166913",
+   "store_sites": [
+    "0x140166913",
+    "0x140169d8e"
+   ],
+   "load_sites": [
+    "0x1401667ae",
+    "0x140168e13"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed",
+   "note": "unknown; stores 0x140166913, 0x140169d8e - sits between the ReadFile and CloseHandle slots"
   },
   "0x140312ee0": {
    "api": "CloseHandle",
    "module": "KERNEL32.DLL",
    "store_rip": "0x14016bc01",
-   "first_blk": 3874813
+   "first_blk": 3874813,
+   "load_sites": [
+    "0x140169ea0",
+    "0x14016ae58"
+   ],
+   "store_sites": [
+    "0x14016ac3d",
+    "0x14016bc01"
+   ],
+   "evidence": "observed under emulation"
   },
   "0x140312ee8": {
    "api": "BCryptOpenAlgorithmProvider",
    "module": "bcrypt.dll",
    "store_rip": "0x14016e45b",
-   "first_blk": 4038049
+   "first_blk": 4038049,
+   "load_sites": [
+    "0x14016c2bb",
+    "0x14016d69d"
+   ],
+   "store_sites": [
+    "0x14016d052",
+    "0x14016e45b"
+   ],
+   "evidence": "observed under emulation"
   },
   "0x140312ef0": {
    "api": "BCryptGetProperty",
    "module": "bcrypt.dll",
    "store_rip": "0x1401714a8",
-   "first_blk": 4202983
+   "first_blk": 4202983,
+   "load_sites": [
+    "0x14016f500",
+    "0x1401706ad"
+   ],
+   "store_sites": [
+    "0x1401702f1",
+    "0x1401714a8"
+   ],
+   "evidence": "observed under emulation"
+  },
+  "0x140312ef8": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x140172704",
+   "store_sites": [
+    "0x140172704",
+    "0x140173971"
+   ],
+   "load_sites": [
+    "0x1401718aa",
+    "0x1401729eb"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed",
+   "note": "unknown; store 0x140172704 is adjacent to a BCryptGetProperty(L\"ObjectLength\") call at 0x14017279e, so probably the second hash context's BCryptGetProperty"
   },
   "0x140312f00": {
    "api": "BCryptCreateHash",
    "module": "bcrypt.dll",
    "store_rip": "0x1401759a8",
-   "first_blk": 4373434
+   "first_blk": 4373434,
+   "load_sites": [
+    "0x140173c0a",
+    "0x140174bad"
+   ],
+   "store_sites": [
+    "0x1401748c5",
+    "0x1401759a8"
+   ],
+   "evidence": "observed under emulation"
+  },
+  "0x140312f08": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x140176d99",
+   "store_sites": [
+    "0x140176d99",
+    "0x1401780c4"
+   ],
+   "load_sites": [
+    "0x140175ed7",
+    "0x14017716f"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed",
+   "note": "unknown; stores 0x140176d99, 0x1401780c4 - between the BCryptCreateHash and BCryptHashData slots"
   },
   "0x140312f10": {
    "api": "BCryptHashData",
@@ -108,35 +350,115 @@
    "store_rip": "0x14017aa53",
    "first_blk": 4545844
   },
+  "0x140312f18": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x14017c1c6",
+   "store_sites": [
+    "0x14017c1c6",
+    "0x14017d3f3"
+   ],
+   "load_sites": [
+    "0x14017b286",
+    "0x14017c4ac"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed",
+   "note": "unknown; stores 0x14017c1c6, 0x14017d3f3 - adjacent to the observed BCryptHashData call at 0x14017c231"
+  },
+  "0x140312f20": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x14018d2b7",
+   "store_sites": [
+    "0x14018d2b7",
+    "0x14018f33d"
+   ],
+   "load_sites": [
+    "0x14018b565",
+    "0x14018d56f"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed",
+   "note": "unknown; stores 0x14018d2b7, 0x14018f33d"
+  },
   "0x140312f28": {
    "api": "BCryptFinishHash",
    "module": "bcrypt.dll",
    "store_rip": "0x14017f303",
-   "first_blk": 4712255
+   "first_blk": 4712255,
+   "load_sites": [
+    "0x14017d4f6",
+    "0x14017e46d"
+   ],
+   "store_sites": [
+    "0x14017e309",
+    "0x14017f303"
+   ],
+   "evidence": "observed under emulation"
   },
   "0x140312f30": {
    "api": "BCryptDestroyHash",
    "module": "bcrypt.dll",
    "store_rip": "0x140181a41",
-   "first_blk": 4881342
+   "first_blk": 4881342,
+   "load_sites": [
+    "0x14017f7e8",
+    "0x140180ace"
+   ],
+   "store_sites": [
+    "0x1401806b7",
+    "0x140181a41"
+   ],
+   "evidence": "observed under emulation"
   },
   "0x140312f38": {
    "api": "BCryptCloseAlgorithmProvider",
    "module": "bcrypt.dll",
    "store_rip": "0x140194230",
-   "first_blk": 5051946
+   "first_blk": 5051946,
+   "load_sites": [
+    "0x14018f9bf",
+    "0x14019256d"
+   ],
+   "store_sites": [
+    "0x14019084f",
+    "0x140191654",
+    "0x140193448",
+    "0x140194230"
+   ],
+   "evidence": "observed under emulation"
   },
   "0x140312f40": {
    "api": "RtlInitUnicodeString",
    "module": "ntdll.dll",
    "store_rip": "0x1400c369c",
-   "first_blk": 5066692
+   "first_blk": 5066692,
+   "load_sites": [
+    "0x1400c2742"
+   ],
+   "store_sites": [
+    "0x1400c369c"
+   ],
+   "evidence": "observed under emulation"
   },
   "0x140312f48": {
    "api": "RtlInitUnicodeString",
    "module": "ntdll.dll",
    "store_rip": "0x1400c669a",
-   "first_blk": 5077073
+   "first_blk": 5077073,
+   "load_sites": [
+    "0x1400c48a5"
+   ],
+   "store_sites": [
+    "0x1400c669a",
+    "0x1400c66bb"
+   ],
+   "evidence": "observed under emulation"
   },
   "0x140312f50": {
    "api": "GetProcAddress",
@@ -148,7 +470,589 @@
    "api": "LoadLibraryW",
    "module": "KERNEL32.DLL",
    "store_rip": "0x1400c9688",
-   "first_blk": 5140044
+   "first_blk": 5140044,
+   "load_sites": [
+    "0x1400c881e"
+   ],
+   "store_sites": [
+    "0x1400c9688"
+   ],
+   "evidence": "observed under emulation"
+  },
+  "0x140312f60": {
+   "api": "BCryptOpenAlgorithmProvider",
+   "module": "bcrypt.dll",
+   "store_rip": "0x1401a294c",
+   "store_sites": [
+    "0x1401a294c",
+    "0x1401a3a2c"
+   ],
+   "load_sites": [
+    "0x1401a1acd",
+    "0x1401a2b2e"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "inferred: 4-arg call at 0x1401a3a7e/0x1401a3ad0 with rdx = L\"AES\" (0x14028486a) and r8 = NULL"
+  },
+  "0x140312f68": {
+   "api": "BCryptSetProperty",
+   "module": "bcrypt.dll",
+   "store_rip": "0x1401a4a39",
+   "store_sites": [
+    "0x1401a4a39"
+   ],
+   "load_sites": [
+    "0x1401a3c23"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "inferred: 5-arg call at 0x1401a4aae with rdx = L\"ChainingMode\" (0x140284850) and r8 = L\"ChainingModeGCM\" (0x140284872)"
+  },
+  "0x140312f70": {
+   "api": "BCryptGetProperty",
+   "module": "bcrypt.dll",
+   "store_rip": "0x1401a5cb6",
+   "store_sites": [
+    "0x1401a5cb6"
+   ],
+   "load_sites": [
+    "0x1401a4d8c"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "inferred: call at 0x1401a5d3a with rdx = L\"ObjectLength\" (0x140284836)"
+  },
+  "0x140312f78": {
+   "api": "BCryptGenerateSymmetricKey",
+   "module": "bcrypt.dll",
+   "store_rip": "0x1401a720e",
+   "store_sites": [
+    "0x1401a720e"
+   ],
+   "load_sites": [
+    "0x1401a6250"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "inferred: 7-arg call at 0x1401a729d; arg5 pbSecret = 0x140293f40, arg6 cbSecret = 0x20, arg7 dwFlags = 0"
+  },
+  "0x140312f80": {
+   "api": "BCryptEncrypt or BCryptDecrypt",
+   "module": "bcrypt.dll",
+   "store_rip": "0x1401a8f9b",
+   "store_sites": [
+    "0x1401a8f9b"
+   ],
+   "load_sites": [
+    "0x1401a7bba"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "inferred: 10-arg call at 0x1401a9046; pbIV = NULL and pPaddingInfo = a 0x58-byte BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO built at 0x1401a72a4. Direction not determined - the block was never executed."
+  },
+  "0x140312f88": {
+   "api": "BCryptDestroyKey",
+   "module": "bcrypt.dll",
+   "store_rip": "0x1401aa3ed",
+   "store_sites": [
+    "0x1401aa3ed"
+   ],
+   "load_sites": [
+    "0x1401a936c"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "inferred: 1-arg call at 0x1401aa41f on the key handle produced by the 0x140312f78 call"
+  },
+  "0x140312f90": {
+   "api": "BCryptCloseAlgorithmProvider",
+   "module": "bcrypt.dll",
+   "store_rip": "0x1401ab976",
+   "store_sites": [
+    "0x1401ab976"
+   ],
+   "load_sites": [
+    "0x1401aa7a1"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "inferred: 2-arg call at 0x1401ab9c2 on the AES algorithm handle"
+  },
+  "0x140312f98": {
+   "api": "GetProcAddress",
+   "module": null,
+   "store_rip": "0x1401b9a53",
+   "store_sites": [
+    "0x1401b9a53"
+   ],
+   "load_sites": [
+    "0x1401b89e8"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "call shape: (hModule, lpProcName) pair following a LoadLibraryW slot call",
+   "confidence": "inferred"
+  },
+  "0x140312fa0": {
+   "api": "LoadLibraryW",
+   "module": null,
+   "store_rip": "0x1401b8796",
+   "store_sites": [
+    "0x1401b8796"
+   ],
+   "load_sites": [
+    "0x1401b7ba6"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "call shape: single wide-string argument, result feeds a GetProcAddress slot",
+   "confidence": "inferred"
+  },
+  "0x140312fa8": {
+   "api": "GetProcAddress",
+   "module": null,
+   "store_rip": "0x1401c1f93",
+   "store_sites": [
+    "0x1401c1f93"
+   ],
+   "load_sites": [
+    "0x1401c115d"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "call shape: (hModule, lpProcName) pair following a LoadLibraryW slot call",
+   "confidence": "inferred"
+  },
+  "0x140312fb0": {
+   "api": "LoadLibraryW",
+   "module": null,
+   "store_rip": "0x1401c0ff7",
+   "store_sites": [
+    "0x1401c0ff7"
+   ],
+   "load_sites": [
+    "0x1401c001d"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "call shape: single wide-string argument, result feeds a GetProcAddress slot",
+   "confidence": "inferred"
+  },
+  "0x140312fc8": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1401d39da",
+   "store_sites": [
+    "0x1401d39da",
+    "0x1401f2426"
+   ],
+   "load_sites": [
+    "0x1401d2ae0",
+    "0x1401f146d"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140312fd0": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1401cce66",
+   "store_sites": [
+    "0x1401cce66",
+    "0x1401eb793"
+   ],
+   "load_sites": [
+    "0x1401ccd56",
+    "0x1401eb75c"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140312fd8": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1401ca602",
+   "store_sites": [
+    "0x1401ca602",
+    "0x1401ca682",
+    "0x1401daedc",
+    "0x1401daf0c",
+    "0x1401e903b",
+    "0x1401e9071",
+    "0x1401f9703",
+    "0x1401f977e"
+   ],
+   "load_sites": [
+    "0x1401c8bb7",
+    "0x1401d943a",
+    "0x1401e7568",
+    "0x1401f7cc6"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140312fe0": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1401d8db6",
+   "store_sites": [
+    "0x1401d8db6",
+    "0x1401f7656"
+   ],
+   "load_sites": [
+    "0x1401d7d1d",
+    "0x1401f65f2"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140312fe8": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1401cf2d5",
+   "store_sites": [
+    "0x1401cf2d5",
+    "0x1401edce2"
+   ],
+   "load_sites": [
+    "0x1401ce37d",
+    "0x1401ecd2d"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140312ff0": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1401d1cb6",
+   "store_sites": [
+    "0x1401d1cb6",
+    "0x1401f0703"
+   ],
+   "load_sites": [
+    "0x1401d0ce8",
+    "0x1401ef6ff"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140312ff8": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1401cbbbc",
+   "store_sites": [
+    "0x1401cbbbc",
+    "0x1401cc89e",
+    "0x1401ea5a6",
+    "0x1401eb1f0"
+   ],
+   "load_sites": [
+    "0x1401cadbd",
+    "0x1401e979c"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140313000": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1401d0673",
+   "store_sites": [
+    "0x1401d0673",
+    "0x1401ef059"
+   ],
+   "load_sites": [
+    "0x1401cf700",
+    "0x1401ee237"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140313010": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1401d792e",
+   "store_sites": [
+    "0x1401d792e",
+    "0x1401f618b"
+   ],
+   "load_sites": [
+    "0x1401d6acb",
+    "0x1401f5333"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140313018": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1401dd796",
+   "store_sites": [
+    "0x1401dd796"
+   ],
+   "load_sites": [
+    "0x1401dc7ae"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140313020": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1401de6a3",
+   "store_sites": [
+    "0x1401de6a3"
+   ],
+   "load_sites": [
+    "0x1401dda04"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140313028": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1401df62d",
+   "store_sites": [
+    "0x1401df62d"
+   ],
+   "load_sites": [
+    "0x1401de896"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140313038": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1401e08d9",
+   "store_sites": [
+    "0x1401e08d9"
+   ],
+   "load_sites": [
+    "0x1401df9ed"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140313040": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x140203254",
+   "store_sites": [
+    "0x140203254"
+   ],
+   "load_sites": [
+    "0x1402025b7"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140313048": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1401e210a",
+   "store_sites": [
+    "0x1401e210a",
+    "0x1401e37c9"
+   ],
+   "load_sites": [
+    "0x1401e0ac1",
+    "0x1401e217e"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140313050": {
+   "api": "GetProcAddress",
+   "module": null,
+   "store_rip": "0x140215dd2",
+   "store_sites": [
+    "0x140215dd2"
+   ],
+   "load_sites": [
+    "0x140214ec7"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "call shape: (hModule, lpProcName) pair following a LoadLibraryW slot call",
+   "confidence": "inferred"
+  },
+  "0x140313058": {
+   "api": "LoadLibraryW",
+   "module": null,
+   "store_rip": "0x140214d6f",
+   "store_sites": [
+    "0x140214d6f"
+   ],
+   "load_sites": [
+    "0x140213c88"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "call shape: single wide-string argument, result feeds a GetProcAddress slot",
+   "confidence": "inferred"
+  },
+  "0x140313060": {
+   "api": "GetProcAddress",
+   "module": null,
+   "store_rip": "0x14021e884",
+   "store_sites": [
+    "0x14021e884",
+    "0x14021f7d4"
+   ],
+   "load_sites": [
+    "0x14021dae8",
+    "0x14021e9d8"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "call shape: (hModule, lpProcName) pair following a LoadLibraryW slot call",
+   "confidence": "inferred"
+  },
+  "0x140313068": {
+   "api": "LoadLibraryW",
+   "module": null,
+   "store_rip": "0x14021d732",
+   "store_sites": [
+    "0x14021d732"
+   ],
+   "load_sites": [
+    "0x14021c8c0"
+   ],
+   "store_fns": [
+    "0x140148690"
+   ],
+   "evidence": "call shape: single wide-string argument, result feeds a GetProcAddress slot",
+   "confidence": "inferred"
+  },
+  "0x140313070": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x1400795ea",
+   "store_sites": [
+    "0x1400795ea"
+   ],
+   "load_sites": [
+    "0x140079203"
+   ],
+   "store_fns": [
+    "0x1400790f0"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140313078": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x140106dc3",
+   "store_sites": [
+    "0x140106dc3",
+    "0x140107fc6"
+   ],
+   "load_sites": [
+    "0x140105e9e",
+    "0x140107071"
+   ],
+   "store_fns": [
+    "0x140104020"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140313080": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x14010a11a",
+   "store_sites": [
+    "0x14010a11a"
+   ],
+   "load_sites": [
+    "0x140109182"
+   ],
+   "store_fns": [
+    "0x140104020"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140313088": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x14010dc33",
+   "store_sites": [
+    "0x14010dc33"
+   ],
+   "load_sites": [
+    "0x14010ced5"
+   ],
+   "store_fns": [
+    "0x140104020"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140313090": {
+   "api": null,
+   "module": null,
+   "store_rip": "0x14010cda7",
+   "store_sites": [
+    "0x14010cda7"
+   ],
+   "load_sites": [
+    "0x14010be8b"
+   ],
+   "store_fns": [
+    "0x140104020"
+   ],
+   "evidence": "slot structure observed statically; never executed"
+  },
+  "0x140312fb8": {
+   "api": "GetModuleHandleExW",
+   "module": "KERNEL32.DLL",
+   "confidence": "inferred",
+   "evidence": "call shape: GetModuleHandleExW(0x6, 0x140281b90, &out) at 0x1401c3c33, the entry of integrity check #2; 0x140281b90 is that check's first expected-digest half"
   }
  },
  "sites": [
@@ -1507,8 +2411,348 @@
   }
  ],
  "_counts": {
-  "sites_total": 123,
+  "chkstk_alloca_functions": 177,
+  "chkstk_alloca_sites": 1703,
+  "hash_resolver_instances": 23,
+  "named_by_api": {
+   "LoadLibraryW": 6,
+   "GetProcAddress": 5,
+   "GetModuleHandleExW": 3,
+   "BCryptCloseAlgorithmProvider": 2,
+   "BCryptGetProperty": 2,
+   "BCryptOpenAlgorithmProvider": 2,
+   "RtlInitUnicodeString": 2,
+   "BCryptCreateHash": 1,
+   "BCryptDestroyHash": 1,
+   "BCryptDestroyKey": 1,
+   "BCryptEncrypt or BCryptDecrypt": 1,
+   "BCryptFinishHash": 1,
+   "BCryptGenerateSymmetricKey": 1,
+   "BCryptHashData": 1,
+   "BCryptSetProperty": 1,
+   "CloseHandle": 1,
+   "CreateFileW": 1,
+   "FlsAlloc": 1,
+   "FlsSetValue": 1,
+   "GetFileSizeEx": 1,
+   "GetModuleFileNameW": 1,
+   "GetSystemTimePreciseAsFileTime": 1,
+   "GetTempPath2W": 1,
+   "InitializeCriticalSectionEx": 1,
+   "ReadFile": 1
+  },
   "sites_observed": 1,
-  "slots_resolved": 24
+  "sites_total": 123,
+  "slots_listed": 70,
+  "slots_named": 40,
+  "slots_named_inferred": 22,
+  "slots_named_observed": 18,
+  "slots_unnamed": 30
+ },
+ "hash_resolver": {
+  "_note": "Inlined PEB-walk export resolver. peb = gs:[0x60]; ldr = peb[0x18]; walk ldr[0x10] (InLoadOrderModuleList) by Flink; per entry DllBase = entry[0x30]; export dir from e_lfanew (+0x3c) then NT_HEADERS+0x88 (DataDirectory[0].VirtualAddress); hash every name in AddressOfNames (+0x20) counting DOWN from NumberOfNames (+0x18); on a match take AddressOfNameOrdinals (+0x24) then AddressOfFunctions (+0x1c). The hash is FNV-1a-32 with the standard prime 0x01000193 and a PER-SITE seed: seed is a plain `mov r32, imm32` a few hundred bytes before the loop, while the target hash is MBA-computed and therefore only appears as a literal in the deflattened listings. Every one of the 25 cmp-constants found in the deflattened listings is accounted for: 23 are export hashes (below) and 2 are unrelated (0xc0000004, 0xffffffff).",
+  "algorithm": "h = seed; for (c : name) h = (h ^ (uint8)c) * 0x01000193;  // NUL not hashed",
+  "prime": "0x01000193",
+  "distinct_apis": [
+   "GetModuleHandleExW",
+   "GetProcAddress",
+   "LoadLibraryW",
+   "RtlInitUnicodeString"
+  ],
+  "instances": [
+   {
+    "api": "RtlInitUnicodeString",
+    "modules": [
+     "ntdll.dll"
+    ],
+    "seed": "0x298fb703",
+    "target_hash": "0xb91e5429",
+    "seed_imm_site": "0x1400c2b95",
+    "hash_cmp_site": "0x1400c34df"
+   },
+   {
+    "api": "RtlInitUnicodeString",
+    "modules": [
+     "ntdll.dll"
+    ],
+    "seed": "0x48114ce5",
+    "target_hash": "0x1340f4af",
+    "seed_imm_site": "0x1400c4fd1",
+    "hash_cmp_site": "0x1400c5726"
+   },
+   {
+    "api": "LoadLibraryW",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0xf49815fc",
+    "target_hash": "0x08df1b24",
+    "seed_imm_site": "0x1400c8afb",
+    "hash_cmp_site": "0x1400c9358"
+   },
+   {
+    "api": "GetProcAddress",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0xf598178f",
+    "target_hash": "0x9323511b",
+    "seed_imm_site": "0x1400ca4a6",
+    "hash_cmp_site": "0x1400cacc3"
+   },
+   {
+    "api": "LoadLibraryW",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0x9fb6994a",
+    "target_hash": "0x4a7ef9d6",
+    "seed_imm_site": "0x1400f3726",
+    "hash_cmp_site": "0x1400f5250"
+   },
+   {
+    "api": "GetProcAddress",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0xa0b69add",
+    "target_hash": "0xb7c129ed",
+    "seed_imm_site": "0x1400f5ce7",
+    "hash_cmp_site": "0x1400f6560"
+   },
+   {
+    "api": "LoadLibraryW",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0x843f957d",
+    "target_hash": "0x5dce1681",
+    "seed_imm_site": "0x1400fe590",
+    "hash_cmp_site": "0x1400fea85"
+   },
+   {
+    "api": "GetProcAddress",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0x833f93ea",
+    "target_hash": "0xa4517602",
+    "seed_imm_site": "0x1400ff243",
+    "hash_cmp_site": "0x1400ffa10"
+   },
+   {
+    "api": "RtlInitUnicodeString",
+    "modules": [
+     "ntdll.dll"
+    ],
+    "seed": "0xeae3078e",
+    "target_hash": "0x5306740c",
+    "seed_imm_site": "0x1401067a1",
+    "hash_cmp_site": "0x140106bea"
+   },
+   {
+    "api": "RtlInitUnicodeString",
+    "modules": [
+     "ntdll.dll"
+    ],
+    "seed": "0x4f7ec1f9",
+    "target_hash": "0xe43d00d3",
+    "seed_imm_site": "0x14010947a",
+    "hash_cmp_site": "0x140109f90"
+   },
+   {
+    "api": "LoadLibraryW",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0x91077e64",
+    "target_hash": "0x8badc89c",
+    "seed_imm_site": "0x14010c242",
+    "hash_cmp_site": "0x14010cc1b"
+   },
+   {
+    "api": "GetProcAddress",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0x92077ff7",
+    "target_hash": "0xbf0c76f3",
+    "seed_imm_site": "0x14010d618",
+    "hash_cmp_site": "0x14010da91"
+   },
+   {
+    "api": "LoadLibraryW",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0x4869dbcd",
+    "target_hash": "0x96a02491",
+    "seed_imm_site": "0x14014e2a7",
+    "hash_cmp_site": "0x14014e6aa"
+   },
+   {
+    "api": "GetModuleHandleExW",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0xecc6f04e",
+    "target_hash": "0x30f6adf6",
+    "seed_imm_site": "0x14014f456",
+    "hash_cmp_site": "0x14014f988"
+   },
+   {
+    "api": "LoadLibraryW",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0x3236155f",
+    "target_hash": "0x95efeef7",
+    "seed_imm_site": "0x1401b7dd8",
+    "hash_cmp_site": "0x1401b8630"
+   },
+   {
+    "api": "GetProcAddress",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0x313613cc",
+    "target_hash": "0xf02e3ae0",
+    "seed_imm_site": "0x1401b9459",
+    "hash_cmp_site": "0x1401b98b9"
+   },
+   {
+    "api": "LoadLibraryW",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0x32c47227",
+    "target_hash": "0x33c40e4f",
+    "seed_imm_site": "0x1401c07e9",
+    "hash_cmp_site": "0x1401c0e16"
+   },
+   {
+    "api": "GetProcAddress",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0x33c473ba",
+    "target_hash": "0x87062cd2",
+    "seed_imm_site": "0x1401c14ac",
+    "hash_cmp_site": "0x1401c1bec"
+   },
+   {
+    "api": "GetModuleHandleExW",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0x07599b14",
+    "target_hash": "0x076a9454",
+    "seed_imm_site": "0x1401c3305",
+    "hash_cmp_site": "0x1401c3751"
+   },
+   {
+    "api": "LoadLibraryW",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0x259f95f5",
+    "target_hash": "0x3d32aba9",
+    "seed_imm_site": "0x140214225",
+    "hash_cmp_site": "0x140214a01"
+   },
+   {
+    "api": "GetProcAddress",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0x249f9462",
+    "target_hash": "0x0d0ab4aa",
+    "seed_imm_site": "0x1402154bd",
+    "hash_cmp_site": "0x140215aab"
+   },
+   {
+    "api": "LoadLibraryW",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0xe16e518a",
+    "target_hash": "0x04f92416",
+    "seed_imm_site": "0x14021ce51",
+    "hash_cmp_site": "0x14021d4f2"
+   },
+   {
+    "api": "GetProcAddress",
+    "modules": [
+     "kernel32.dll",
+     "kernelbase.dll"
+    ],
+    "seed": "0xe26e531d",
+    "target_hash": "0x0c3eb22d",
+    "seed_imm_site": "0x14021dea3",
+    "hash_cmp_site": "0x14021f507"
+   }
+  ]
+ },
+ "slot_table": {
+  "_note": "The lazily-resolved API pointer table is not 19 entries. Every slot between 0x140312e68 and 0x140313068 is written exactly once by a `mov qword [rip+disp], reg` and read by a `mov reg, qword [rip+disp]` that is immediately followed by `test reg,reg` and a cmov - i.e. resolve-once-then-cache, with the branch folded into MBA so there is no visible compare. Slots are 8-byte strided but not fully dense. Emulation named 24 of them; the rest are listed with api null because that code never ran.",
+  "range": [
+   "0x140312e68",
+   "0x140313068"
+  ],
+  "slots_with_load_and_store": 62,
+  "other_cached_slots_outside_the_table": [
+   "0x1403104e8",
+   "0x1403104f8",
+   "0x140310518",
+   "0x1403109c0",
+   "0x140310a08",
+   "0x140310aa0",
+   "0x140310c68",
+   "0x140311170",
+   "0x140311180",
+   "0x140311188",
+   "0x140311190",
+   "0x1403111b8",
+   "0x1403111c8",
+   "0x140311318",
+   "0x140311320",
+   "0x140311330",
+   "0x140311670",
+   "0x140311738",
+   "0x140311820",
+   "0x140311c38",
+   "0x140311c40",
+   "0x140311c48",
+   "0x140311c68",
+   "0x140311c78",
+   "0x140311c80",
+   "0x140311d08",
+   "0x140311d20",
+   "0x140312e08",
+   "0x140312e28",
+   "0x140312e30",
+   "0x140312e40",
+   "0x140312e48",
+   "0x140312e58",
+   "0x1403130a0"
+  ]
  }
 }

@@ -283,13 +283,33 @@
   "name": "luaL_typename",
   "evidence": "got-type argument of 'Expected {}, got {}' in CheckNativeObject"
  },
+ "0x1802b8470": {
+  "name": "luaopen_base",
+  "evidence": "luaL_register loop over the luaL_Reg array at 0x1808a1c10; 19 members, owner _G in luau_stdlib.csv."
+ },
+ "0x1802b90a0": {
+  "name": "luaopen_bit32",
+  "evidence": "luaL_register loop over 0x1808a1d50; 15 members."
+ },
+ "0x1802b9bc0": {
+  "name": "luaopen_buffer",
+  "evidence": "luaL_register loops over 0x1808a1e50 and 0x1808a1ea0; 30 members."
+ },
  "0x1802be6c0": {
   "name": "coresumefinish",
   "evidence": "(L, r) tail call of coresumey when r != CO_STATUS_BREAK"
  },
+ "0x1802bf7d0": {
+  "name": "luaopen_coroutine",
+  "evidence": "luaL_register loops over 0x1808a20b0 and 0x1808a2130; 8 members."
+ },
  "0x1802bf890": {
   "name": "auxresume",
   "evidence": "(L, co, narg) in coresumey; -2 result (CO_STATUS_BREAK) leads to debuginterrupt hook and LUA_BREAK"
+ },
+ "0x1802c06f0": {
+  "name": "luaopen_debug",
+  "evidence": "luaL_register loop over 0x1808a21b0; 2 members."
  },
  "0x1802c0d00": {
   "name": "luaG_readonlyerror",
@@ -323,6 +343,10 @@
   "name": "luaL_sandboxthread",
   "evidence": "reused from names_closures.json; runonactor on the new thread before _G/shared"
  },
+ "0x1802c4a30": {
+  "name": "luaopen_math",
+  "evidence": "luaL_register loop over 0x1808a22a0; 37 members."
+ },
  "0x1802c5140": {
   "name": "luaM_newgco_",
   "evidence": "(L, 16*(nup+3), memcat, 7, 0) then fields of luaF_newCclosure written inline"
@@ -339,9 +363,17 @@
   "name": "luaO_chunkid",
   "evidence": "(buf, buflen, source, srclen) with the '=' prefix branch, buffer size 0x100; output used as short_src in getinfo and getcallstack."
  },
+ "0x1802c7590": {
+  "name": "luaopen_os",
+  "evidence": "luaL_register loop over 0x1808a2bd0; 4 members."
+ },
  "0x1802c7880": {
   "name": "lua_resetthread",
   "evidence": "called on the coroutine in every exit path of coroutine.close (coclose)"
+ },
+ "0x1802cd250": {
+  "name": "luaopen_string",
+  "evidence": "luaL_register loop over 0x1808a2c20; 17 members."
  },
  "0x1802cd800": {
   "name": "luaH_next",
@@ -371,6 +403,18 @@
   "name": "lua_setreadonly",
   "evidence": "given name; in this build takes the Table* (rdx, byte at +4 is readonly) rather than a stack index"
  },
+ "0x1802d2910": {
+  "name": "luaopen_table",
+  "evidence": "luaL_register loop over 0x1808a2d40; 17 members."
+ },
+ "0x1802d3b50": {
+  "name": "luaopen_utf8",
+  "evidence": "luaL_register loop over 0x1808a2f80; 5 members."
+ },
+ "0x1802d4a00": {
+  "name": "luaopen_vector",
+  "evidence": "luaL_register loop over 0x1808a2fe0; 14 members, plus the metatable __index at 0x1802d47d0."
+ },
  "0x1802d4da0": {
   "name": "luau_callhook",
   "evidence": "(L, global->cb.debuginterrupt at global+0x680, co) before lua_break in coresumey"
@@ -395,9 +439,21 @@
   "name": "Yielder::Yielder",
   "evidence": "ctor of the 0x440-byte, 64-aligned singleton stored at qword_18099F2F8; mutexes, list, condition variables"
  },
+ "0x180304dd0": {
+  "name": "settings_decrypt_and_parse",
+  "evidence": "Reads settings.json, base64-decodes it, AES-256-GCM decrypts 12-byte nonce || ciphertext || 16-byte tag with no AAD via BCrypt. Key is the 32-byte constant at 0x18090ca98 XORed with the first 32 characters of the registry MachineGuid."
+ },
  "0x180305cc0": {
   "name": "FileSystem::Get",
   "evidence": "lazily allocates 0x60-byte singleton used by every filesystem handler"
+ },
+ "0x180305d30": {
+  "name": "settings_poll_thread",
+  "evidence": "Detached thread. Once a second re-reads the decrypted settings and re-asserts the frame cap through the same RBX+0x2f594e0 / +0x2f595f0 pair nex_setfpscap uses when r8v2k is set, and queues every file in Auto-Execute when s9w4x is set."
+ },
+ "0x1803061c0": {
+  "name": "settings_get_bool",
+  "evidence": "Looks a key up in the parsed settings object and returns its boolean value with a default; the only reader of r8v2k and s9w4x."
  },
  "0x180308020": {
   "name": "nlohmann::json::json_value::destroy",
@@ -422,6 +478,10 @@
  "0x180312c60": {
   "name": "DrawingManager::Get",
   "evidence": "lazily allocates 0xB0 singleton: vector<shared_ptr<Drawing>> at +0, std::mutex at +0x18"
+ },
+ "0x180314160": {
+  "name": "module_init",
+  "evidence": "DllMain's thread lands here. Applies the injector's FFlag overrides into Roblox's flag map (FNV-1a 64 over the name, open-coded MSVC unordered_map walk), calls build_appdata_paths, detaches settings_poll_thread, starts the WebSocket server, calls overlay_init, then installs the script-context vtable hook."
  },
  "0x180314e10": {
   "name": "std::string::insert(size_t, const char*, size_t)",
@@ -482,6 +542,10 @@
  "0x180324860": {
   "name": "std::variant<Filter...>::~variant",
   "evidence": "destroys local Filter copies"
+ },
+ "0x1803258e0": {
+  "name": "nex_setfpscap",
+  "evidence": "setfpscap handler. Writes the frame cap through RBX+0x2f594e0 and RBX+0x2f595f0; settings_poll_thread re-asserts the same pair for r8v2k."
  },
  "0x180325d90": {
   "name": "Objects::Drawing::Drawing",
@@ -867,6 +931,18 @@
   "name": "std::vector<RBX::Variant>::_Change_array",
   "evidence": "after _Allocate(80 * n) + memmove of old elements; inline reserve in cfiresignal/replicatesignal"
  },
+ "0x1803853c0": {
+  "name": "console_info",
+  "evidence": "Formats and writes an info line to the module console and over the WebSocket; registered as rconsoleinfo and friends."
+ },
+ "0x180385860": {
+  "name": "console_warn",
+  "evidence": "Warning-level sibling of console_info."
+ },
+ "0x180388830": {
+  "name": "build_appdata_paths",
+  "evidence": "Builds the %APPDATA%\\win.nexomia directory set (Auto-Execute, Logs, Workspace, Scripts) into the three-string block the caller allocated."
+ },
  "0x180388c30": {
   "name": "FileSystem::GetPath",
   "evidence": "(this, ret path, L): luaL_checkstring(1) to workspace path; errors 'directory escape', 'absolute paths are not allowed'"
@@ -891,6 +967,22 @@
   "name": "DrawingManager::Clear",
   "evidence": "locks +0x18 mutex, destroys vector elements, end=begin"
  },
+ "0x180399700": {
+  "name": "overlay_wndproc",
+  "evidence": "The WNDPROC installed by SetWindowLongPtrA in overlay_init; the original is stored in the overlay state at +0xa0."
+ },
+ "0x1803997b0": {
+  "name": "overlay_present_hook",
+  "evidence": "Installed over renderer vtable slot +0x40 by overlay_init; original saved in the overlay state at +0x90."
+ },
+ "0x180399960": {
+  "name": "overlay_resize_hook",
+  "evidence": "Installed over renderer vtable slot +0x68 by overlay_init; original saved in the overlay state at +0x98."
+ },
+ "0x1803999e0": {
+  "name": "overlay_init",
+  "evidence": "Creates the ImGui context, loads consola/CascadiaMono/CascadiaCode/lucon.ttf, sets BackendRendererName to \"imgui_impl_dx11\", subclasses the Roblox window with SetWindowLongPtrA(GWLP_WNDPROC), and copies the renderer vtable with slots +0x40 and +0x68 swapped."
+ },
  "0x18039bf00": {
   "name": "std::vector<std::shared_ptr<T>>::_Emplace_reallocate",
   "evidence": "slow path of push_back when end==capacity (Drawing.new, Yielder::Yield)"
@@ -902,6 +994,10 @@
  "0x18039e060": {
   "name": "CheckNativeObject",
   "evidence": "(L, idx, type): requires userdata tag 127 and object->type==type else argerror 'Expected {}, got {}'"
+ },
+ "0x18039e340": {
+  "name": "new_native_metatable",
+  "evidence": "Creates a metatable under the given name and leaves it on the stack; every object registrar opens with it."
  },
  "0x18039e490": {
   "name": "RegisterObjectMetatables",
@@ -915,41 +1011,109 @@
   "name": "ObjectTypeToString",
   "evidence": "maps NativeObject type byte to name for 'Expected {}, got {}'"
  },
+ "0x1803a4860": {
+  "name": "RegisterDrawingMetatable",
+  "evidence": "Builds DrawingMt: __index 0x1803a21b0, __newindex 0x1803a3250, __namecall 0x1803a4600, __type \"Drawing\"."
+ },
  "0x1803a4a60": {
   "name": "std::vformat",
   "evidence": "'Unknown newindex method: {}' in NamecallFilter __newindex"
+ },
+ "0x1803a5c00": {
+  "name": "RegisterAllFilterMetatable",
+  "evidence": "Builds AllFilterMt: __index 0x1803a5200, __newindex 0x1803a54a0, __type \"AllFilter\", __eq 0x1803a5a70."
  },
  "0x1803a5e00": {
   "name": "CreateNativeObject<AllFilter>",
   "evidence": "same shape, std::vector<Filter> argument"
  },
+ "0x1803a6050": {
+  "name": "filter_equals",
+  "evidence": "Element comparison behind every filter __eq; recurses through the 24-byte child entries."
+ },
+ "0x1803a65d0": {
+  "name": "RegisterArgCountFilterMetatable",
+  "evidence": "Builds ArgCountFilterMt: __index 0x1803a60c0, __newindex 0x1803a62d0, __eq 0x1803a64b0."
+ },
+ "0x1803a6dc0": {
+  "name": "RegisterArgumentFilterMetatable",
+  "evidence": "Builds ArgumentFilterMt: __index 0x1803a6800, __newindex 0x1803a6aa0, __eq 0x1803a6cb0."
+ },
+ "0x1803a74e0": {
+  "name": "RegisterCallerFilterMetatable",
+  "evidence": "Builds CallerFilterMt: __index 0x1803a6ff0, __newindex 0x1803a71d0, __eq 0x1803a73c0."
+ },
+ "0x1803aa290": {
+  "name": "RegisterSynConnectionMetatable",
+  "evidence": "Builds SynConnectionMt: __index 0x1803a7720, __type \"SynConnection\", __newindex 0x1803a90f0 (17-byte stub), __namecall 0x1803a9110, __eq 0x1803aa180."
+ },
+ "0x1803aab40": {
+  "name": "RegisterInstanceTypeFilterMetatable",
+  "evidence": "Builds InstanceTypeFilterMt: __index 0x1803aa4c0, __newindex 0x1803aa740, __eq 0x1803aa9e0. The __type switch has no case for its tag."
+ },
  "0x1803aad40": {
   "name": "CreateNativeObject<InstanceTypeFilter>",
   "evidence": "make_shared, newuserdatatagged(16,127), registry metatable by type name, setmetatable(-2)"
+ },
+ "0x1803ab4b0": {
+  "name": "RegisterNamecallFilterMetatable",
+  "evidence": "Builds NamecallFilterMt: __index 0x1803aaf30, __newindex 0x1803ab110, __eq 0x1803ab360."
  },
  "0x1803ab6b0": {
   "name": "CreateNativeObject<NamecallFilter>",
   "evidence": "same shape, std::string argument"
  },
+ "0x1803ac2a0": {
+  "name": "RegisterNotFilterMetatable",
+  "evidence": "Builds NotFilterMt: __index 0x1803ab880, __newindex 0x1803aba20, __eq 0x1803ac130."
+ },
  "0x1803ac4a0": {
   "name": "CreateNativeObject<NotFilter>",
   "evidence": "same shape, Filter argument"
+ },
+ "0x1803acb50": {
+  "name": "RegisterLuaStateProxyMetatable",
+  "evidence": "Builds LuaStateProxyMt: __index 0x1803ac680, __type \"LuaStateProxy\", __newindex 0x1803aca20 (17-byte stub), __eq 0x1803aca40."
  },
  "0x1803acd60": {
   "name": "PushLuaStateProxy",
   "evidence": "(L, lua_State* thread): make_shared object with type byte 4 (LuaStateProxy), lua_newuserdatatagged(16,127), registry metatable"
  },
+ "0x1803ad430": {
+  "name": "RegisterSynCustomConnectionMetatable",
+  "evidence": "Builds SynCustomConnectionMt: __index 0x1803ad080, __namecall 0x1803ad2c0, __newindex 0x1803ad400 (17-byte stub), __type \"SynConnection\" - the same name tag 5 yields."
+ },
+ "0x1803ae8f0": {
+  "name": "RegisterSynSignalMetatable",
+  "evidence": "Builds SynSignalMt: __index 0x1803adad0, __newindex 0x1803ae6f0 (17-byte stub), __namecall 0x1803addb0, __eq 0x1803ae710, __type \"SynSignal\"."
+ },
+ "0x1803b0b50": {
+  "name": "RegisterTypeFilterMetatable",
+  "evidence": "Builds TypeFilterMt: __index 0x1803b04d0, __newindex 0x1803b0750, __eq 0x1803b09f0."
+ },
  "0x1803b0d50": {
   "name": "CreateNativeObject<TypeFilter>",
   "evidence": "same shape, (std::string, int)"
+ },
+ "0x1803b15b0": {
+  "name": "RegisterUserdataTypeFilterMetatable",
+  "evidence": "Builds UserdataTypeFilterMt: __index 0x1803b0f30, __newindex 0x1803b11b0, __eq 0x1803b1450."
  },
  "0x1803b17b0": {
   "name": "CreateNativeObject<UserdataTypeFilter>",
   "evidence": "same shape, (std::string, int)"
  },
+ "0x1803b1cb0": {
+  "name": "RegisterProtoProxyMetatable",
+  "evidence": "Builds ProtoProxyMt: __index 0x1803b1990, __newindex 0x1803b1b70 (17-byte stub), __call 0x18023dc40 (EmptyFunction), __eq 0x1803b1b90."
+ },
  "0x1803b1ee0": {
   "name": "PushProtoProxy",
   "evidence": "(L, Proto*, Closure*): allocates a NativeObject with type byte 3, lua_newuserdatatagged with tag 0x7F, sets its metatable. Used by getproto and getprotos."
+ },
+ "0x1803b2840": {
+  "name": "RegisterWebSocketMetatable",
+  "evidence": "Builds WebSocketMt: __index 0x1803b20a0, __newindex 0x1803b2810 (17-byte stub), __namecall 0x1803b24f0, __type \"WebSocket\"."
  },
  "0x1803b2d30": {
   "name": "Objects::WebSocket::Connect",
@@ -958,6 +1122,10 @@
  "0x1803b4c20": {
   "name": "std::vector<std::weak_ptr<Objects::WebSocket>>::_Emplace_reallocate",
   "evidence": "slow path of push_back into global vector at 0x18098D0B8 under mutex 0x18098D030"
+ },
+ "0x1803b60c0": {
+  "name": "register_api_and_autoexec",
+  "evidence": "Called once per lua_State from state_entry_hook. Runs the registrars in api_map.csv, then the Luau stdlib openers, then kicks off the first Auto-Execute pass."
  },
  "0x1803b6730": {
   "name": "ClosureCollector::PushObject",
@@ -971,13 +1139,37 @@
   "name": "Security::ElevateProto",
   "evidence": "writes encoded pointer &unk_180982778 into proto+0x18 then recurses over p->p[0..sizep)"
  },
+ "0x1803b6c00": {
+  "name": "console_error",
+  "evidence": "Error-level sibling of console_info; also reads RBX+0x4c46b60 to format Roblox type names, and is the sink state_entry_hook routes \"ERROR | <text>\" to."
+ },
  "0x1803b6d20": {
   "name": "Security::SetIdentity",
   "evidence": "(this, L, identity, updateContext, keepFlag40): writes ExtraSpace identity (+0x40) and capabilities (+0x38) from an identity table (8 -> 0x203FFFFFFFFFFF3F) and optionally the Roblox thread context. this is the 1 byte singleton at 0x18099F348 and is unused."
  },
+ "0x1803b6e80": {
+  "name": "state_entry_hook",
+  "evidence": "The hooked slot 1. Calls register_api_and_autoexec the first time it sees a state, drains the queue_script queue, compiles under the chunk name \"=vcxvgf\", pushes _G and shared, routes errors through console_error as \"ERROR | <text>\", then calls the saved original at 0x180999c58."
+ },
+ "0x1803b8010": {
+  "name": "state_slot7_hook",
+  "evidence": "The hooked slot 7 (+0x38) installed by install_state_vtable_hook; original saved at 0x180999c48."
+ },
+ "0x1803b8660": {
+  "name": "queue_script",
+  "evidence": "Pushes a source string onto the shared execution queue that state_entry_hook drains. Fed by the WebSocket command handler and by settings_poll_thread's Auto-Execute scan."
+ },
  "0x1803b8aa0": {
   "name": "Yielder::Yield",
   "evidence": "(this, L, std::function<void(const std::shared_ptr<ActiveYieldRequest>&)>): lua_pushthread, lua_ref, make_shared<ActiveYieldRequest>, mutex-guarded queue push"
+ },
+ "0x1803b8ee0": {
+  "name": "install_state_vtable_hook",
+  "evidence": "Copies the 0x50-byte (10 slot) vtable of the Luau state object once, replacing slot 1 (+0x08) with 0x1803b6e80 and slot 7 (+0x38) with 0x1803b8010; originals saved to 0x180999c58 and 0x180999c48. Idempotent via 0x180999c68."
+ },
+ "0x1803b8f80": {
+  "name": "script_context_slot2_hook",
+  "evidence": "Installed over vtable slot 2 (+0x10) of the object at *(*(RBX+0x831c798)+8)+0x578. Tests the data-model readiness chain (*(obj+0x1f8)+0x1a0) and, when ready, calls install_state_vtable_hook on *(*(obj+0x28)+0x140), then tail-calls the saved original at 0x180999c50."
  },
  "0x1803b9aa0": {
   "name": "cpr::Session::Session",
@@ -1303,9 +1495,45 @@
   "name": "__std_fs_remove",
   "evidence": "returns {removed, error}; caller throws 'remove'"
  },
+ "0x1808a21e0": {
+  "name": "lualibs",
+  "evidence": "Data. The opener table the stdlib is registered from: {name, luaopen_*} pairs for the eleven libraries above."
+ },
+ "0x180999c48": {
+  "name": "saved_state_slot7",
+  "evidence": "Data. Original vtable slot 7 replaced by state_slot7_hook."
+ },
+ "0x180999c50": {
+  "name": "saved_script_context_slot2",
+  "evidence": "Data. Original vtable slot 2 replaced by script_context_slot2_hook."
+ },
+ "0x180999c58": {
+  "name": "saved_state_slot1",
+  "evidence": "Data. Original vtable slot 1 replaced by state_entry_hook."
+ },
+ "0x180999c60": {
+  "name": "patched_script_context_vtable",
+  "evidence": "Data. The 0x98-byte vtable copy installed on the script-context holder."
+ },
+ "0x180999c68": {
+  "name": "patched_state_vtable",
+  "evidence": "Data. The 0x50-byte vtable copy installed on the Luau state object."
+ },
  "0x180999d88": {
   "name": "g_robloxBase",
   "evidence": "Data. Roblox module base added to every RVA constant."
+ },
+ "0x18099c2a8": {
+  "name": "roblox_fastvariable_registry_cache",
+  "evidence": "Data. Caches RBX+0x86780e8. Read only by module_init, nex_getfflag and nex_setfflag; see roblox_rvas.txt."
+ },
+ "0x18099da00": {
+  "name": "roblox_render_root_cache",
+  "evidence": "Data. Caches RBX+0x831c798. The chain *(it)+8 -> +0x578 reaches the script-context holder in module_init and the renderer in overlay_init."
+ },
+ "0x18099f2e8": {
+  "name": "pending_fflag_overrides",
+  "evidence": "Data. Head of the {unused, \"Name=Value\", next} list module_init applies to Roblox's flag map."
  },
  "0x18099f330": {
   "name": "Console::instance",
