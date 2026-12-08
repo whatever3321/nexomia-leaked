@@ -154,9 +154,36 @@ Twelve names point at a 3-byte stub (`xor eax, eax; ret`) at `0x18023DC40` that 
 `toast_notification`, `ipc_send`, `setnonreplicatedproperty`, `syn.ipc_send`,
 `syn.toast_notification`, `__call`.
 
-`src/` has the decompiled handlers cleaned up and grouped by area, 253 functions. Calls to Luau
-API functions are renamed where they could be identified, anything else is still `sub_180...`.
-This is for reading. It won't compile.
+`src/` has the handlers rewritten as readable C++, grouped by area, 253 functions across 14 files.
+Decompiler temporaries are gone, inlined Luau API is folded back into the public calls, and local
+variables are named after what they hold. 331 addresses are resolved to real names in `names.json`,
+each with the evidence that named it. Anything still unidentified is left as `sub_180...`.
+
+It reads like source but it isn't a buildable tree: the Luau internal headers, the project's own
+headers and the Roblox base pointer are all assumed. Nothing here was compiled.
+
+Behaviour is reproduced as found, bugs included:
+
+- `restoresignal` erases a map entry and then advances the erased iterator.
+- `setfflag` writes the string value into the flag name instead of the value (`0x18035A3E8`).
+- `filtergc`'s `IgnoreExecutor` and `IgnoreSyn` options write the same field.
+- `getrunningscripts` fills a set it never reads, so duplicates still get pushed.
+- `firesignal` / `defersignal` pop once per loop, which breaks iteration when `Fire` isn't a function.
+- `getexecutorversion` returns `0.0.1` while `identifyexecutor` returns `0.5.0`.
+
+One `zstddecompress` error string in the binary is a racial slur. It's replaced with
+`<slur redacted>` in `src/crypt.cpp`; nothing else about that path is changed.
+
+Crypto is OpenSSL 3 only — no mbedTLS or BCrypt call is reachable from the handlers. AES-128/192/256
+in CBC, CFB128, CTR, OFB, GCM and ECB, plus Blowfish through the legacy provider. `request` uses cpr
+and nlohmann::json, both confirmed by RTTI.
+
+The two pcall entry points are separate functions: `0x1802B3EA0` takes three arguments with the
+error handler fixed at 0, `0x1802B3F70` takes four and also sets a flag on the call frame and runs
+the current function's continuation. Both are written as `lua_pcall` in `src/`.
+
+The engine side — the `lua_State` pointer chain, the D3D11 vtable swap and the injection entry
+path — is documented above but not reconstructed as source.
 
 167 rows in the CSV have no C handler (tables, constants like `math.pi`) and 253 lost their table
 prefix.

@@ -82,3 +82,11 @@ https://thumbnails.roblox.com
 
 `ws://127.0.0.1:*` is how the editor reaches the module, since the port is the Roblox PID. There
 are also routes for an MCP server on localhost (`/mcp` and `/sse`).
+
+## src
+
+`src/` is the Rust side of the Tauri app rebuilt from the binary: `commands.rs` (the IPC commands
+and the session check), `injector.rs` (how it spawns `Injector.exe`) and `updater.rs` (the hash-only
+update check). Function names keep the address they came from where the original name was lost, and
+command names are the obfuscated ones the frontend actually calls. Not compiled. The Next.js
+frontend isn't included since it ships as a minified bundle anyway.

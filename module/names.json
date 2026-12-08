@@ -1,0 +1,1326 @@
+{
+ "0x1801d49b0": {
+  "name": "dynamic initializer for cipher_modes",
+  "evidence": "37 string/enum pairs cbc .. bf_ofb into 0x18099FF20, atexit dtor"
+ },
+ "0x1801d5280": {
+  "name": "dynamic initializer for hash_algorithms",
+  "evidence": "24 string/enum pairs md5 .. sha3_512 into 0x18099FED0, atexit dtor"
+ },
+ "0x1801e56e0": {
+  "name": "DisabledCallback",
+  "evidence": "ret 0; Hex-Rays shows it as guard_check_icall_nop. Written to connection+0x08 by setconnectionenabled(false) and compared by isconnectionenabled; the author's empty function folded with the CFG nop"
+ },
+ "0x18023dbb0": {
+  "name": "std::_Xlength_error('map/set too long')",
+  "evidence": "loads 'map/set too long' and calls MSVCP140 _Xlength_error; std::set insert guard in getrunningscripts"
+ },
+ "0x18023dbd0": {
+  "name": "std::_Xlen_string",
+  "evidence": "Throws 'string too long'; reached from the inlined std::string construction."
+ },
+ "0x18023dc40": {
+  "name": "EmptyFunction",
+  "evidence": "xor eax,eax; ret. lua_CFunction returning 0 passed to signal:Connect with debugname ''"
+ },
+ "0x18025b110": {
+  "name": "std::vector<T>::~vector",
+  "evidence": "frees [first,end_of_storage) and zeroes 3 pointers"
+ },
+ "0x18025b7d0": {
+  "name": "std::string::size",
+  "evidence": "returns +0x10"
+ },
+ "0x18025b7e0": {
+  "name": "std::string::c_str",
+  "evidence": "returns this if cap<=15 else heap ptr"
+ },
+ "0x18025b7f0": {
+  "name": "std::string::push_back",
+  "evidence": "appends byte from dl, grows via reallocate"
+ },
+ "0x18025b9d0": {
+  "name": "std::string::append(const char*, size_t)",
+  "evidence": "size+n<=cap copy at end else _Reallocate_grow"
+ },
+ "0x18025baa0": {
+  "name": "std::string::~string",
+  "evidence": "second tidy thunk with identical body to 0x18025EA80"
+ },
+ "0x18025bab0": {
+  "name": "std::string::operator=(std::string&&)",
+  "evidence": "same as names_closures.json; filtergc Hash optional assignment"
+ },
+ "0x18025bb90": {
+  "name": "std::string::string(const std::string&)",
+  "evidence": "zero then copy from rdx honoring SSO"
+ },
+ "0x18025bc50": {
+  "name": "std::string::string()",
+  "evidence": "same as names_closures.json"
+ },
+ "0x18025bc70": {
+  "name": "std::string::string(const char*, const char*)",
+  "evidence": "construct from iterator range"
+ },
+ "0x18025bd60": {
+  "name": "std::string::string(const char*, size_t)",
+  "evidence": "construct from ptr,len; SSO when len<=15, min heap cap 0x16"
+ },
+ "0x18025de80": {
+  "name": "std::string::resize",
+  "evidence": "same as names_closures.json; hash_hex / base64 output sizing"
+ },
+ "0x18025dfe0": {
+  "name": "std::string::_Reallocate_grow_by (append)",
+  "evidence": "grow path of push_back/append in base64_encode/decode and hex output; doubles capacity, copies old buffer, frees old"
+ },
+ "0x18025e580": {
+  "name": "std::vector<std::pair<void*, void*>>::~vector",
+  "evidence": "frees (end_of_storage - first) & ~0xF, zeroes 3 pointers; element type 16 byte trivially destructible"
+ },
+ "0x18025e8d0": {
+  "name": "std::vector<std::pair<TValue, TValue>>::~vector",
+  "evidence": "destroys TableFilter+0x30"
+ },
+ "0x18025ea80": {
+  "name": "std::string::~string",
+  "evidence": "SSO tidy: cap>15 frees heap, resets size 0 cap 15"
+ },
+ "0x18025eb00": {
+  "name": "std::string::assign(const char*, size_t)",
+  "evidence": "assign(ptr,len): fits in capacity else reallocate, copies and terminates"
+ },
+ "0x1802611c0": {
+  "name": "std::unordered_map<std::string, bool>::_Find_last",
+  "evidence": "Hashes the std::string key and walks the bucket; used for the scriptable override lookup."
+ },
+ "0x180261400": {
+  "name": "std::set<std::weak_ptr<Instance>, std::owner_less<>>::_Insert_node",
+  "evidence": "(tree, location {parent, child}, new node) after lower_bound on control block pointer at node+0x28"
+ },
+ "0x180261660": {
+  "name": "std::vector<T>::_Xlength",
+  "evidence": "same as names_closures.json; noreturn 'vector too long'"
+ },
+ "0x180261750": {
+  "name": "std::function<YieldingResult(lua_State*)>::swap",
+  "evidence": "swaps _Impl pointers handling small-buffer local storage; used for move-assignment of request->callback"
+ },
+ "0x180262340": {
+  "name": "std::_Allocate",
+  "evidence": "Allocation helper reached from the inlined std::string growth paths; exact template arguments not confirmed."
+ },
+ "0x180264e60": {
+  "name": "std::vector<std::string>::_Emplace_reallocate",
+  "evidence": "slow path of push_back into Yielder+0x390 (teleport queue)"
+ },
+ "0x1802867e0": {
+  "name": "std::vector<TValue>::_Emplace_reallocate",
+  "evidence": "push_back slow path for filtergc Constants/Upvalues/Keys/Values (16 byte elements)"
+ },
+ "0x180286f20": {
+  "name": "std::to_string(int)",
+  "evidence": "Formats the integer from lua_userdatatag for printuserdatatag."
+ },
+ "0x18028b8f0": {
+  "name": "std::string::substr",
+  "evidence": "(this, out, 8) for kind 2 bytecode"
+ },
+ "0x18028b950": {
+  "name": "std::string::reserve",
+  "evidence": "grows capacity when rdx>cap"
+ },
+ "0x18028eb10": {
+  "name": "std::_Xout_of_range",
+  "evidence": "same as names_closures.json; substr(pos) with pos > size in getfflag/setfflag"
+ },
+ "0x18028ed80": {
+  "name": "std::vector<char>::~vector",
+  "evidence": "same as names_closures.json"
+ },
+ "0x1802b20c0": {
+  "name": "pseudo2addr",
+  "evidence": "same as names_closures.json; index2addr for pseudo indices (LUA_REGISTRYINDEX)"
+ },
+ "0x1802b2180": {
+  "name": "index2addr",
+  "evidence": "given name; pushvalue(LUA_GLOBALSINDEX) inline"
+ },
+ "0x1802b21f0": {
+  "name": "lua_checkstack",
+  "evidence": "Checks size against LUAI_MAXCSTACK 0x1F40 and stack_last, grows via luaD_reallocstack, then expandstacklimit; returns int. Recon label luaD_checkstack was wrong: every lua_push* in this build calls it in the inline overflow guard."
+ },
+ "0x1802b2350": {
+  "name": "lua_xmove",
+  "evidence": "from!=to, threadbarrier on to, checkstack(to,n), copies n slots"
+ },
+ "0x1802b2510": {
+  "name": "lua_newthread",
+  "evidence": "given name; getscriptclosure"
+ },
+ "0x1802b2680": {
+  "name": "lua_settop",
+  "evidence": "idx>=0 fills nil up to base+idx, else top+=idx+1"
+ },
+ "0x1802b2760": {
+  "name": "lua_insert",
+  "evidence": "(L, -2) after pushnil in loadcode failure path; shift loop matches Luau lua_insert"
+ },
+ "0x1802b29b0": {
+  "name": "lua_pushvalue",
+  "evidence": "threadbarrier, checkstack, index2addr inline, setobj to top"
+ },
+ "0x1802b2bc0": {
+  "name": "lua_tointegerx",
+  "evidence": "(L, idx, isnum*) returning int; firetouchinterest arg 3 and setfflag numeric values (Hex-Rays already labels it)"
+ },
+ "0x1802b2c70": {
+  "name": "lua_tolstring",
+  "evidence": "(L, idx, len*): string/number conversion, returns NULL for other types; every luaL_checklstring site is this call followed by tag_error(L, n, LUA_TSTRING)"
+ },
+ "0x1802b2ee0": {
+  "name": "lua_touserdata",
+  "evidence": "returns udata->data for tag 8, raw pointer for tag 2, else null; inlined twin visible in every filter branch"
+ },
+ "0x1802b2f50": {
+  "name": "lua_pushnil",
+  "evidence": "Overflow guard then tag 0 and top++."
+ },
+ "0x1802b3090": {
+  "name": "lua_pushvector",
+  "evidence": "(L, x, y, z) floats from rand()/32767.0f in newtable"
+ },
+ "0x1802b3120": {
+  "name": "lua_pushlstring",
+  "evidence": "given name"
+ },
+ "0x1802b32e0": {
+  "name": "lua_pushcclosurek",
+  "evidence": "given name; (L, fn, debugname, nup, cont) pushes the HookProxy/NewCClosureHandler wrappers"
+ },
+ "0x1802b3430": {
+  "name": "lua_pushlightuserdata",
+  "evidence": "stores pointer, extra tag 0, tt 2 (LUA_TLIGHTUSERDATA), top+=1"
+ },
+ "0x1802b34a0": {
+  "name": "lua_pushthread",
+  "evidence": "Pushes the thread object (tag 9); named in the recon and consistent with stock Luau. Used by getrendersteppedlist."
+ },
+ "0x1802b3530": {
+  "name": "lua_getfield",
+  "evidence": "given name; getfield(L, LUA_GLOBALSINDEX, \"require\") in getscriptclosure"
+ },
+ "0x1802b3800": {
+  "name": "lua_createtable",
+  "evidence": "given name; env and metatable creation in hookfunc/newlclosure"
+ },
+ "0x1802b38c0": {
+  "name": "lua_getmetatable",
+  "evidence": "getrawmetatable: zero result leads to inline lua_pushnil"
+ },
+ "0x1802b39e0": {
+  "name": "lua_setfield",
+  "evidence": "given name; used for __index, NewLuaClosure, script, require"
+ },
+ "0x1802b3bd0": {
+  "name": "lua_rawseti",
+  "evidence": "Readonly check (luaG_readonlyerror), luaH_setnum, table back barrier, top -= 1; same shape as the inline copies in debug_proto handlers."
+ },
+ "0x1802b3cc0": {
+  "name": "lua_setmetatable",
+  "evidence": "called with -2 after registry metatable lookup"
+ },
+ "0x1802b3ea0": {
+  "name": "lua_pcall",
+  "evidence": "lua_pcall(L, nargs, nresults, errfunc) specialised to errfunc 0: luaD_pcall with f_call, then adjustresults. names_misc.json gives lua_pcall to 0x1802B3F70; that is a different variant and is not used here."
+ },
+ "0x1802b3f70": {
+  "name": "lua_pcall",
+  "evidence": "name kept for consistency with names_closures.json; body also stores errfunc into ci, sets ci->flags|=2 and on non-yield returns the current C closure continuation result (see notes)"
+ },
+ "0x1802b4210": {
+  "name": "lua_error",
+  "evidence": "noreturn after luaG_pusherror('stack overflow')"
+ },
+ "0x1802b4430": {
+  "name": "lua_newuserdatatagged",
+  "evidence": "(L, 16, 127) for NativeObject shared_ptr userdata"
+ },
+ "0x1802b4910": {
+  "name": "lua_ref",
+  "evidence": "reused from names_closures.json; (target, -1) right after lua_newthread"
+ },
+ "0x1802b4ab0": {
+  "name": "luaL_argerrorL",
+  "evidence": "(L, narg, msg): used for 'algorithm doesn't exist' (arg 4) and 'non-existent algorithm' (arg 2); never returns"
+ },
+ "0x1802b4b60": {
+  "name": "luaL_typeerrorL",
+  "evidence": "(L, narg, tname): called with 'RBXSignalScript', 'RBXConnectionScript', 'Instance' after userdata tag checks"
+ },
+ "0x1802b4ca0": {
+  "name": "tag_error",
+  "evidence": "(L, narg, tag): called with LUA_TSTRING 5, LUA_TBOOLEAN 1, LUA_TFUNCTION 7, LUA_TTABLE 6 after inline type tests; never returns"
+ },
+ "0x1802b4da0": {
+  "name": "luaL_errorL",
+  "evidence": "variadic (L, fmt, ...): every error string in crypt/signals/environment ('no bitch', 'Excepted %d args, got %d args', 'FFlag is nonexistant'); never returns"
+ },
+ "0x1802b4f30": {
+  "name": "luaL_checknumber",
+  "evidence": "(L, 2) in fireclickdetector, result in xmm0 converted with cvtsd2ss to the distance float"
+ },
+ "0x1802b50c0": {
+  "name": "luaL_checkinteger",
+  "evidence": "newtable args 1 and 2, unpack arg 2/3"
+ },
+ "0x1802b5290": {
+  "name": "luaL_getmetafield",
+  "evidence": "hookmetamethod: zero result raises 'metamethod does not exist'"
+ },
+ "0x1802b5750": {
+  "name": "luaL_typename",
+  "evidence": "got-type argument of 'Expected {}, got {}' in CheckNativeObject"
+ },
+ "0x1802be6c0": {
+  "name": "coresumefinish",
+  "evidence": "(L, r) tail call of coresumey when r != CO_STATUS_BREAK"
+ },
+ "0x1802bf890": {
+  "name": "auxresume",
+  "evidence": "(L, co, narg) in coresumey; -2 result (CO_STATUS_BREAK) leads to debuginterrupt hook and LUA_BREAK"
+ },
+ "0x1802c0d00": {
+  "name": "luaG_readonlyerror",
+  "evidence": "raises 'attempt to modify a readonly table'"
+ },
+ "0x1802c0e50": {
+  "name": "luaG_runerrorL",
+  "evidence": "vsnprintf into 0x200 buffer then raises; used with 'attempt to yield across metamethod/C-call boundary' as in lua_yield"
+ },
+ "0x1802c1060": {
+  "name": "luaD_reallocstack",
+  "evidence": "Called from the inline luaD_growstack pattern with the computed newsize (2*size or size+1) and the encrypted stacksize at L+40; reallocates and corrects stack pointers."
+ },
+ "0x1802c1410": {
+  "name": "luaD_call",
+  "evidence": "nCcalls++ with 200/225 limits (LUAI_MAXCCALLS) then luau_precall"
+ },
+ "0x1802c2420": {
+  "name": "luaF_newproto",
+  "evidence": "(L) result used as hookproto backup"
+ },
+ "0x1802c2540": {
+  "name": "luaF_newLclosure",
+  "evidence": "(L, nups, env, p) in CloneClosure Lua branch"
+ },
+ "0x1802c2780": {
+  "name": "reallymarkobject",
+  "evidence": "switch on gch tt marking gray, called from inlined luaC_barriertable when gcstate==GCSpropagate"
+ },
+ "0x1802c2940": {
+  "name": "luaL_sandboxthread",
+  "evidence": "reused from names_closures.json; runonactor on the new thread before _G/shared"
+ },
+ "0x1802c5140": {
+  "name": "luaM_newgco_",
+  "evidence": "(L, 16*(nup+3), memcat, 7, 0) then fields of luaF_newCclosure written inline"
+ },
+ "0x1802c66e0": {
+  "name": "luaO_str2d",
+  "evidence": "String to double with the hex 'x'/'X' branch and strtod; called by the inline lua_isnumber in getstack."
+ },
+ "0x1802c6880": {
+  "name": "luaG_pusherror",
+  "evidence": "(L, 'stack overflow') immediately followed by lua_error in every inline checkstack failure path"
+ },
+ "0x1802c68b0": {
+  "name": "luaO_chunkid",
+  "evidence": "(buf, buflen, source, srclen) with the '=' prefix branch, buffer size 0x100; output used as short_src in getinfo and getcallstack."
+ },
+ "0x1802c7880": {
+  "name": "lua_resetthread",
+  "evidence": "called on the coroutine in every exit path of coroutine.close (coclose)"
+ },
+ "0x1802cd800": {
+  "name": "luaH_next",
+  "evidence": "inlined lua_next: (L, table, key slot)"
+ },
+ "0x1802ce710": {
+  "name": "luaH_getnum",
+  "evidence": "array fast path else hashnum lookup"
+ },
+ "0x1802ce8f0": {
+  "name": "luaH_get",
+  "evidence": "inlined lua_rawset in newtable: result compared to luaO_nilobject then luaH_newkey"
+ },
+ "0x1802cec10": {
+  "name": "luaH_newkey",
+  "evidence": "inlined lua_rawset slow path"
+ },
+ "0x1802ced20": {
+  "name": "luaH_setnum",
+  "evidence": "array part fast path [key-1] else luaH_getnum then newkey with number key"
+ },
+ "0x1802cedb0": {
+  "name": "luaH_getn",
+  "evidence": "luaL_getn inline (lua_objlen) for tables in unpack"
+ },
+ "0x1802cf100": {
+  "name": "lua_setreadonly",
+  "evidence": "given name; in this build takes the Table* (rdx, byte at +4 is readonly) rather than a stack index"
+ },
+ "0x1802d4da0": {
+  "name": "luau_callhook",
+  "evidence": "(L, global->cb.debuginterrupt at global+0x680, co) before lua_break in coresumey"
+ },
+ "0x1802d75a0": {
+  "name": "luau_load",
+  "evidence": "signature (L, chunkname, data, size, env); called with '@' chunkname and compiled bytecode"
+ },
+ "0x1802d82b0": {
+  "name": "luaV_gettable",
+  "evidence": "Called by indexInstance as luaV_gettable(L, index2addr(L,1), top-1, top-1), i.e. lua_gettable(L, 1)."
+ },
+ "0x1802d8400": {
+  "name": "luaV_settable",
+  "evidence": "(L, t, key, val) followed by top -= 2: inline lua_settable in getsignalwhitelist and __iter"
+ },
+ "0x180302e70": {
+  "name": "Compiler::Compile",
+  "evidence": "(this, ret bytecode string, source) on the 1-byte singleton qword_18099F360; output passed to luau_load"
+ },
+ "0x180303020": {
+  "name": "Yielder::Yielder",
+  "evidence": "ctor of the 0x440-byte, 64-aligned singleton stored at qword_18099F2F8; mutexes, list, condition variables"
+ },
+ "0x180305cc0": {
+  "name": "FileSystem::Get",
+  "evidence": "lazily allocates 0x60-byte singleton used by every filesystem handler"
+ },
+ "0x180308020": {
+  "name": "nlohmann::json::json_value::destroy",
+  "evidence": "(value, type byte) after swap"
+ },
+ "0x1803083f0": {
+  "name": "nlohmann::json::operator[](std::string)",
+  "evidence": "called with 'GameId' and 'PlaceId' keys"
+ },
+ "0x1803085b0": {
+  "name": "nlohmann::json::basic_json",
+  "evidence": "value ctor; later used with operator[] and dump"
+ },
+ "0x180308750": {
+  "name": "std::filesystem::path::~path",
+  "evidence": "wstring tidy: cap>7 frees (cap*2+2) bytes, resets cap 7"
+ },
+ "0x180311340": {
+  "name": "nlohmann::json::basic_json(const std::string&)",
+  "evidence": "temp json from string then swapped into operator[] result"
+ },
+ "0x180312c60": {
+  "name": "DrawingManager::Get",
+  "evidence": "lazily allocates 0xB0 singleton: vector<shared_ptr<Drawing>> at +0, std::mutex at +0x18"
+ },
+ "0x180314e10": {
+  "name": "std::string::insert(size_t, const char*, size_t)",
+  "evidence": "called (str, 0, '@', 1) to build chunk name"
+ },
+ "0x180315090": {
+  "name": "barg",
+  "evidence": "LuaJIT bit.c helper: luaL_checktype(idx, LUA_TNUMBER), lua_tonumber + 6755399441055744.0, returns low dword; called in bit.* reduction loops"
+ },
+ "0x180316de0": {
+  "name": "Console::Print",
+  "evidence": "only callee of rconsoleprint; parses @@COLOR@@ tags like '@@LIGHT_GREEN@@' then writes to std::cout"
+ },
+ "0x180317290": {
+  "name": "Console::Info",
+  "evidence": "only callee of rconsoleinfo; same layout as Console::Error with different attribute"
+ },
+ "0x180317450": {
+  "name": "Console::Warn",
+  "evidence": "only callee of rconsolewarn; same layout as Console::Error with different attribute"
+ },
+ "0x180317610": {
+  "name": "Console::Error",
+  "evidence": "only callee of rconsoleerr; GetStdHandle(-11)+SetConsoleTextAttribute colored '[*]: ' prefix to std::cout"
+ },
+ "0x180319020": {
+  "name": "std::getline(std::istream&, std::string&, char)",
+  "evidence": "called with std::cin and widen('\\n') in rconsoleinput lambda"
+ },
+ "0x180319940": {
+  "name": "RuntimeState::RuntimeState",
+  "evidence": "reused from names_closures.json / names_instances.json; 0x4C0 singleton qword_18099F340"
+ },
+ "0x18031f910": {
+  "name": "IsClosureStackHidden",
+  "evidence": "Takes only the Closure* and reads state owned by the RuntimeState singleton; result pushed as boolean by ishiddenstack."
+ },
+ "0x18031fa50": {
+  "name": "HideClosureStack",
+  "evidence": "Takes only the Closure* and updates RuntimeState-owned state; called by sethiddenstack when the flag is true or absent."
+ },
+ "0x18031fc00": {
+  "name": "UnhideClosureStack",
+  "evidence": "Takes only the Closure* and updates RuntimeState-owned state; called by sethiddenstack when the flag is false."
+ },
+ "0x180323720": {
+  "name": "ToProtoProxy",
+  "evidence": "lua_touserdata(L, idx) then loads the first qword (shared_ptr<NativeObject>::get); callers test the result and its +0x18 Closure*."
+ },
+ "0x180323c30": {
+  "name": "std::list<std::pair<lua_State* const, lua_State*>>::~list",
+  "evidence": "Called right after 0x18025B110 on the same unordered_map copy; frees the node list. Together they form ~unordered_map."
+ },
+ "0x180323c90": {
+  "name": "std::unordered_map<lua_State*, lua_State*>::unordered_map(const unordered_map&)",
+  "evidence": "reused from names_closures.json; copy of RuntimeState::othThreads (+0x400) in setnamecallmethod"
+ },
+ "0x180324860": {
+  "name": "std::variant<Filter...>::~variant",
+  "evidence": "destroys local Filter copies"
+ },
+ "0x180325d90": {
+  "name": "Objects::Drawing::Drawing",
+  "evidence": "ctor sets vtable .?AUDrawing@Objects@Latte@@ and type byte +8 = 1"
+ },
+ "0x180328a00": {
+  "name": "PushInstanceCache",
+  "evidence": "lua_pushlightuserdata(L, PushInstance RVA 0x1ECCD50) + inline lua_rawget(L, LUA_REGISTRYINDEX); returns 1"
+ },
+ "0x18032a690": {
+  "name": "VisitObjects<getgc lambda>",
+  "evidence": "same walk as 0x18032A860; lambda: tt 7 always, tt 6/8/9/10 only when includeTables"
+ },
+ "0x18032a860": {
+  "name": "VisitObjects<getallthreads lambda>",
+  "evidence": "sets global+0 (GCthreshold) to -1, walks pages from global+0x328 via page+8, skips tt 0 and isdead (mask 0xB vs other white), lambda inlined: tt == LUA_TTHREAD -> ClosureCollector::PushObject + lua_rawseti(-2, index++); restores threshold"
+ },
+ "0x18032aa10": {
+  "name": "isBasePartClass",
+  "evidence": "Same walk comparing classId with 488; isnetworkowner raises 'excepted basepart' when false."
+ },
+ "0x18032aa40": {
+  "name": "std::set<std::weak_ptr<Instance>, std::owner_less<>>::~set",
+  "evidence": "walks tree, releases weak counts at node+0x28, frees 0x30 nodes; end of getrunningscripts"
+ },
+ "0x18032ab60": {
+  "name": "std::vector<uint8_t>::push_back",
+  "evidence": "single byte appends in getfunctionhash"
+ },
+ "0x18032ac80": {
+  "name": "std::vector<uint8_t>::insert",
+  "evidence": "(vec, end, ptr, count) range insert in getfunctionhash"
+ },
+ "0x18032ae50": {
+  "name": "std::vector<std::pair<TValue, TValue>>::_Emplace_reallocate",
+  "evidence": "emplace_back(key, value) slow path for filtergc KeyValuePairs (32 byte elements)"
+ },
+ "0x18032b270": {
+  "name": "std::filesystem::path::parent_path",
+  "evidence": "returns path built from [begin, _Parse_parent_path end)"
+ },
+ "0x18032bac0": {
+  "name": "std::filesystem::path::lexically_relative",
+  "evidence": "member call (this=entry path, ret, base=FileSystem+0x20)"
+ },
+ "0x18032d080": {
+  "name": "std::filesystem::_Throw_fs_error(const char*, __std_win_error, const path&)",
+  "evidence": "called with 'status', 'remove'"
+ },
+ "0x18032d150": {
+  "name": "std::filesystem::_Throw_fs_error(const char*, const std::error_code&, const path&)",
+  "evidence": "called with 'exists', 'create_directories', 'remove_all'"
+ },
+ "0x18032d380": {
+  "name": "std::filesystem::directory_iterator::_Advance",
+  "evidence": "returns __std_win_error; nonzero throws via sub_18032CF90"
+ },
+ "0x18032db00": {
+  "name": "std::filesystem::_Status",
+  "evidence": "(ret, path, flags=3): wraps __std_fs_stat; result type 0 none 1 not_found 2 regular 3 directory; callers throw 'status'/'exists'"
+ },
+ "0x18032dbf0": {
+  "name": "std::filesystem::create_directories",
+  "evidence": "(path, error_code&) returns bool; caller throws 'create_directories'"
+ },
+ "0x18032de30": {
+  "name": "std::filesystem::_Remove_all_dir",
+  "evidence": "called when __std_fs_remove reports ERROR_DIR_NOT_EMPTY (145) inside remove_all"
+ },
+ "0x1803320a0": {
+  "name": "std::filesystem::directory_iterator::directory_iterator",
+  "evidence": "make_shared _Dir_enum_impl over path"
+ },
+ "0x1803324d0": {
+  "name": "std::filesystem::_Convert_wide_to_narrow",
+  "evidence": "wstring_view to std::string; used by path::string()/generic_string()"
+ },
+ "0x1803325c0": {
+  "name": "std::wstring::_Construct(const wchar_t*, size_t)",
+  "evidence": "builds path storage from range"
+ },
+ "0x1803354d0": {
+  "name": "GetClosureFromRef",
+  "evidence": "(int* ref, L): rawgeti registry ref, clvalue of top, pop; returns Closure*"
+ },
+ "0x180335590": {
+  "name": "NewCClosureHandler",
+  "evidence": "c.f of newcclosure wrappers; wrappedRefs keyed by these closures"
+ },
+ "0x1803358a0": {
+  "name": "NewCClosureContinuation",
+  "evidence": "continuation passed to lua_pushcclosurek with NewCClosureHandler/HookProxy"
+ },
+ "0x180335fd0": {
+  "name": "OthStub",
+  "evidence": "c.f set on oth_hook targets; isfunctionhooked treats it as hooked"
+ },
+ "0x180336d80": {
+  "name": "FilterMatches",
+  "evidence": "(Filter by value, L, nargs) -> bool; recursive variant visit, picks hook vs original in HookProxy"
+ },
+ "0x180337360": {
+  "name": "HookProxy",
+  "evidence": "C function installed into hooked C closures (c.f) and pushed as the Lua hook proxy; looks up hookContexts[self]"
+ },
+ "0x18033c790": {
+  "name": "CopyProto",
+  "evidence": "(L, dst, src); six luaM_realloc calls copying proto arrays; used by hookproto/restoreproto"
+ },
+ "0x180343c70": {
+  "name": "std::vector<Filter>::emplace_back<std::shared_ptr<ArgumentFilter>>",
+  "evidence": "constructs variant index 5 in place"
+ },
+ "0x180343ca0": {
+  "name": "Filter::operator=(std::shared_ptr<ArgCountFilter>)",
+  "evidence": "assigns variant index 6 in hookfunc"
+ },
+ "0x180343d10": {
+  "name": "Filter::operator=(std::shared_ptr<CallerFilter>)",
+  "evidence": "assigns variant index 7 in hookfunc"
+ },
+ "0x180343d80": {
+  "name": "std::vector<Filter>::emplace_back<std::shared_ptr<ArgCountFilter>>",
+  "evidence": "variant index 6"
+ },
+ "0x180343dd0": {
+  "name": "std::vector<Filter>::emplace_back<std::shared_ptr<CallerFilter>>",
+  "evidence": "variant index 7"
+ },
+ "0x180343e20": {
+  "name": "std::vector<Filter>::emplace_back<std::shared_ptr<NotFilter>>",
+  "evidence": "variant index 8"
+ },
+ "0x180343e70": {
+  "name": "std::vector<Filter>::emplace_back<std::shared_ptr<AllFilter>>",
+  "evidence": "variant index 9"
+ },
+ "0x180343fe0": {
+  "name": "std::unordered_map<Proto*, Proto*>::contains",
+  "evidence": "RuntimeState+0x220 (hookedProtos), bool result"
+ },
+ "0x1803440a0": {
+  "name": "std::vector<Filter>::reserve",
+  "evidence": "called with lua_objlen result"
+ },
+ "0x1803451f0": {
+  "name": "std::vformat",
+  "evidence": "'{}: 0x{:x}' with (const char*, uint64) packed args in NativeObject __tostring"
+ },
+ "0x1803453b0": {
+  "name": "std::unordered_map<Closure*, Closure*>::emplace",
+  "evidence": "RuntimeState+0x1A0 (hookedOriginals) in hookfunc"
+ },
+ "0x1803455f0": {
+  "name": "std::unordered_map<Proto*, Proto*>::emplace",
+  "evidence": "same as names_closures.json; identical code (ICF) serves RuntimeState::connectionCallbacks.emplace(connection, connection->callback): hashes key, returns existing node without overwrite, else allocates 0x20 node"
+ },
+ "0x1803458b0": {
+  "name": "std::unordered_map<Closure*, OthContext>::operator[]",
+  "evidence": "RuntimeState+0x440 (othContexts); 16 byte value"
+ },
+ "0x180345d80": {
+  "name": "std::unordered_map<Closure*, Closure*>::operator[]",
+  "evidence": "RuntimeState+0x1E0 (luaHooks)"
+ },
+ "0x180345fb0": {
+  "name": "std::unordered_map<Closure*, HookContext>::operator[]",
+  "evidence": "RuntimeState+0x160 (hookContexts); fields at node+24/+32, Filter at +40"
+ },
+ "0x180346260": {
+  "name": "std::unordered_map<Closure*, int>::operator[]",
+  "evidence": "RuntimeState+0x120 (wrappedRefs); value int at node+24"
+ },
+ "0x180346610": {
+  "name": "std::vector<Filter>::~vector",
+  "evidence": "destroys the AllFilter work vector"
+ },
+ "0x1803466e0": {
+  "name": "std::shared_ptr<T>::operator=(const shared_ptr&)",
+  "evidence": "incref source, store pair, decref old"
+ },
+ "0x1803470a0": {
+  "name": "std::vector<Filter>::_Emplace_reallocate<std::shared_ptr<NamecallFilter>>",
+  "evidence": "growth path when end == capacity"
+ },
+ "0x1803472c0": {
+  "name": "std::vector<Filter>::_Emplace_reallocate<std::shared_ptr<TypeFilter>>",
+  "evidence": "growth path"
+ },
+ "0x1803474e0": {
+  "name": "std::vector<Filter>::_Emplace_reallocate<std::shared_ptr<InstanceTypeFilter>>",
+  "evidence": "growth path"
+ },
+ "0x180347700": {
+  "name": "std::vector<Filter>::_Emplace_reallocate<std::shared_ptr<UserdataTypeFilter>>",
+  "evidence": "growth path"
+ },
+ "0x180347920": {
+  "name": "std::vector<Filter>::_Emplace_reallocate<std::shared_ptr<ArgumentFilter>>",
+  "evidence": "growth path"
+ },
+ "0x1803483c0": {
+  "name": "std::visit<FilterPusher>",
+  "evidence": "index+1 dispatch pushing the filter's shared_ptr as a native object in getfilter"
+ },
+ "0x18034a1a0": {
+  "name": "std::variant<Filter...>::_Assign_visit",
+  "evidence": "index+1 dispatch writing into HookContext::filter"
+ },
+ "0x18034a580": {
+  "name": "std::variant<Filter...>::operator=(const variant&)",
+  "evidence": "copy-assign between hookContexts entries"
+ },
+ "0x18034a9e0": {
+  "name": "std::variant<Filter...>::variant(const variant&)",
+  "evidence": "index+1 dispatch copy-construct of HookContext::filter"
+ },
+ "0x180358db0": {
+  "name": "StatusCodeToString",
+  "evidence": "switch over HTTP status code returning 'Continue', 'OK', 'Created', ... reason phrases"
+ },
+ "0x180359ad0": {
+  "name": "GetPlaceId",
+  "evidence": "lua_getfield(GLOBALS,'game'), getfield 'PlaceId', tolstring, pops 2"
+ },
+ "0x180359b70": {
+  "name": "GetJobId",
+  "evidence": "lua_getfield(GLOBALS,'game'), getfield 'JobId', tolstring, pops 2"
+ },
+ "0x18035db40": {
+  "name": "cpr::Response::Response",
+  "evidence": "ctor on 0x160-byte object"
+ },
+ "0x18035df80": {
+  "name": "cpr::Response::Response(const Response&)",
+  "evidence": "copy for the nested callback capture"
+ },
+ "0x18035e0d0": {
+  "name": "cpr::Cookies::Cookies(const Cookies&)",
+  "evidence": "copy into the yield lambda capture"
+ },
+ "0x18035e230": {
+  "name": "cpr::Response::operator=(Response&&)",
+  "evidence": "assigns Session::Get/Post/... result"
+ },
+ "0x18035e480": {
+  "name": "cpr::Session::~Session",
+  "evidence": "end of request lambda"
+ },
+ "0x18035e7d0": {
+  "name": "cpr::Response::~Response",
+  "evidence": "temp and local destruction"
+ },
+ "0x180360350": {
+  "name": "to_lower",
+  "evidence": "std::transform over the string with tolower; used on algorithm and mode names"
+ },
+ "0x180360410": {
+  "name": "get_cipher",
+  "evidence": "(mode, key_length in rdx): AES 128/192/256 getter chosen by 16/24/32, Blowfish getters after a static OSSL_PROVIDER_load(nullptr, 'legacy')"
+ },
+ "0x180360640": {
+  "name": "get_iv_length",
+  "evidence": "returns 16 for CBC/CFB/CTR/OFB, 12 for GCM, 8 for BF_CBC/BF_CFB/BF_OFB, else 0"
+ },
+ "0x180369120": {
+  "name": "std::vformat",
+  "evidence": "(ret, fmt string_view, arg): builds 'Options must have a {}' / '{} must be a string' messages"
+ },
+ "0x180369170": {
+  "name": "cpr::Header::insert",
+  "evidence": "std::map<std::string,std::string,CaseInsensitiveCompare> insert of pair (User-Agent, Roblox-*)"
+ },
+ "0x1803692c0": {
+  "name": "std::make_shared<Objects::SynSignal>",
+  "evidence": "allocates 0xB8 _Ref_count_obj2<SynSignal> (RTTI 0x180915648), type byte 6, vtable .?AUSynSignal@Objects@Latte@@"
+ },
+ "0x1803693a0": {
+  "name": "nlohmann::json::dump",
+  "evidence": "produces std::string used as Roblox-Session-Id header"
+ },
+ "0x180369770": {
+  "name": "cpr::Header::operator[]",
+  "evidence": "map subscript then string assign for user headers, Nexomia-Fingerprint, Nexomia-User-Identifier"
+ },
+ "0x1803698c0": {
+  "name": "cpr::Header::Header(const Header&)",
+  "evidence": "map copy into the yield lambda capture"
+ },
+ "0x180369ac0": {
+  "name": "std::unordered_set<std::shared_ptr<RBX::Instance>>::erase",
+  "evidence": "unprotectgui under the same mutex"
+ },
+ "0x180369c50": {
+  "name": "std::unordered_map<int64_t, std::shared_ptr<Objects::SynSignal>>::emplace",
+  "evidence": "(map at RuntimeState+0x3C0, ret, &key, &value); node 0x28 bytes; key = size()+1"
+ },
+ "0x180369f20": {
+  "name": "std::unordered_map<std::string, HashAlgorithm>::find",
+  "evidence": "FNV-1a over string bytes, map object 0x18099FED0 filled by dynamic initializer 0x1801D5280"
+ },
+ "0x18036a000": {
+  "name": "std::unordered_map<std::string, CipherMode>::find",
+  "evidence": "same shape, map object 0x18099FF20 filled by dynamic initializer 0x1801D49B0"
+ },
+ "0x18036a0e0": {
+  "name": "std::unordered_set<std::shared_ptr<RBX::Instance>>::insert",
+  "evidence": "protectgui under RuntimeState+0x40 mutex; container at RuntimeState+0, node 0x20 bytes"
+ },
+ "0x18036a4c0": {
+  "name": "cpr::Header::~Header",
+  "evidence": "tree erase + free head node"
+ },
+ "0x18036afd0": {
+  "name": "std::vector<cpr::Cookie>::~vector",
+  "evidence": "cookie vector tidy"
+ },
+ "0x18036d520": {
+  "name": "cpr::Header::Header(Header&&)",
+  "evidence": "map move into std::function storage"
+ },
+ "0x18036d590": {
+  "name": "cpr::Response::Response(Response&&)",
+  "evidence": "move into std::function storage"
+ },
+ "0x18036e6b0": {
+  "name": "ScriptManager::GetScriptThread",
+  "evidence": "reused from names_closures.json; getluastate passes kinds 0..3 for class ids 0x1B3/0x1B4/0x1B1/0x1B2"
+ },
+ "0x180372a90": {
+  "name": "indexInstance",
+  "evidence": "C function pushed by the property fallback path: luaC_threadbarrier then luaV_gettable(L, arg1, top-1, top-1); returns 1. Equivalent to lua_gettable(L, 1)."
+ },
+ "0x180376f10": {
+  "name": "isTriangleMeshPartClass",
+  "evidence": "Walks ClassDescriptor->base (+0x1B8) comparing classId (+0x1C0) with 499; getpcd raises 'TriangleMeshPart only' when false."
+ },
+ "0x180376f40": {
+  "name": "std::unordered_map<Instance*, std::unordered_map<std::string, bool>>::operator[]",
+  "evidence": "try_emplace on RuntimeState+0x90 keyed by Instance*, returns the inner map."
+ },
+ "0x180377250": {
+  "name": "std::unordered_map<std::string, bool>::operator[]",
+  "evidence": "try_emplace on the inner map, returns bool&; the caller stores the scriptable flag."
+ },
+ "0x180377ba0": {
+  "name": "SerializeProto",
+  "evidence": "recursive twin of the getfunctionhash body: bytes +4/+5, constants by tag, child protos, code"
+ },
+ "0x180377e00": {
+  "name": "ScriptManager::GetBytecode",
+  "evidence": "(kind, script): kind 1 -> script+0x120, kind 0/3 -> +0x178, kind 2 -> vtable+0x2A8 call; returns ProtectedString*"
+ },
+ "0x18037c540": {
+  "name": "PushConnectionProxy",
+  "evidence": "(L, RBX::Connection*): make_shared<Objects::ConnectionProxy> (_Ref_count_obj2 vtable 0x180916AD8, object vtable 0x180916AB8, type 5), registers connection->callback in RuntimeState+0x330 under mutex +0x370, pushes tag 127 userdata + metatable by GetMetatableName, always returns 1"
+ },
+ "0x18037cd30": {
+  "name": "HookConnection",
+  "evidence": "(L, connection, index, hookRef): builds {Index, Function, Connection} table, lua_ref's it, pushes C closure 0x18037C8C0, stores HookEntry in RuntimeState+0x260 and replaces LuaFunctionRef+0x34 with the new ref"
+ },
+ "0x18037f2f0": {
+  "name": "RBX::EventArguments::EventArguments(const EventArguments&)",
+  "evidence": "copies descriptor+0x60: vector of 112 byte arguments then a vector of 16 byte entries at +0x18; destroyed by 0x18025E580 and 0x180381560"
+ },
+ "0x180381250": {
+  "name": "std::vector<RBX::EventArgument>::size",
+  "evidence": "(end - begin) / 112 via 0x4924924924924925 multiply; first variadic argument of 'Excepted %d args, got %d args'"
+ },
+ "0x180381290": {
+  "name": "std::unordered_map<void*, HookEntry>::emplace",
+  "evidence": "FNV-1a over an 8 byte key at RuntimeState+0x260, returns existing node, else allocates 0x40 node (16 link + 8 key + 40 value); called from HookConnection"
+ },
+ "0x180381560": {
+  "name": "std::vector<RBX::EventArgument>::~vector",
+  "evidence": "frees with element size 0x70"
+ },
+ "0x180381620": {
+  "name": "std::vector<RBX::Variant>::_Emplace_reallocate",
+  "evidence": "push_back slow path when end == end_of_storage, 80 byte elements"
+ },
+ "0x1803817a0": {
+  "name": "std::vector<RBX::Variant>::_Change_array",
+  "evidence": "after _Allocate(80 * n) + memmove of old elements; inline reserve in cfiresignal/replicatesignal"
+ },
+ "0x180388c30": {
+  "name": "FileSystem::GetPath",
+  "evidence": "(this, ret path, L): luaL_checkstring(1) to workspace path; errors 'directory escape', 'absolute paths are not allowed'"
+ },
+ "0x180388f40": {
+  "name": "FileSystem::IsExtensionAllowed",
+  "evidence": "takes path, extracts extension after '.', tolower, compares; false triggers 'blacklisted extension'"
+ },
+ "0x180389250": {
+  "name": "FileSystem::ReadFile",
+  "evidence": "(this, ret string, L, path): CreateFileW GENERIC_READ, GetFileSizeEx, CreateFileMappingW, MapViewOfFile, string::assign"
+ },
+ "0x1803893f0": {
+  "name": "FileSystem::WriteFile",
+  "evidence": "(this, L, path, data, size, append): CreateFileW(GENERIC_WRITE, disposition append?OPEN_ALWAYS:CREATE_ALWAYS), SetFilePointer(FILE_END) when append, WriteFile, returns bool"
+ },
+ "0x180389570": {
+  "name": "DrawingManager::Remove",
+  "evidence": "locks DrawingManager+0x18 mutex, erases the shared_ptr<Drawing> from the vector; used by Drawing __namecall Destroy/Remove"
+ },
+ "0x1803896c0": {
+  "name": "DrawingManager::Clear",
+  "evidence": "locks +0x18 mutex, destroys vector elements, end=begin"
+ },
+ "0x18039bf00": {
+  "name": "std::vector<std::shared_ptr<T>>::_Emplace_reallocate",
+  "evidence": "slow path of push_back when end==capacity (Drawing.new, Yielder::Yield)"
+ },
+ "0x18039df70": {
+  "name": "IsNativeObject",
+  "evidence": "(L, idx, type): userdata tag 0x7F and the object's type byte at +8 equals type. Non-throwing sibling of CheckNativeObject (0x18039E060). Called with type 3 (ProtoProxy)."
+ },
+ "0x18039e060": {
+  "name": "CheckNativeObject",
+  "evidence": "(L, idx, type): requires userdata tag 127 and object->type==type else argerror 'Expected {}, got {}'"
+ },
+ "0x18039e490": {
+  "name": "RegisterObjectMetatables",
+  "evidence": "(L): references 'WebSocketMt' and other *Mt names; called on the fresh actor thread"
+ },
+ "0x18039fee0": {
+  "name": "Objects::WebSocket::WebSocket",
+  "evidence": "ctor run on the 0x980-byte object inside _Ref_count_obj2<Objects::WebSocket> (RTTI of vtable 0x180919F30)"
+ },
+ "0x1803a0410": {
+  "name": "ObjectTypeToString",
+  "evidence": "maps NativeObject type byte to name for 'Expected {}, got {}'"
+ },
+ "0x1803a4a60": {
+  "name": "std::vformat",
+  "evidence": "'Unknown newindex method: {}' in NamecallFilter __newindex"
+ },
+ "0x1803a5e00": {
+  "name": "CreateNativeObject<AllFilter>",
+  "evidence": "same shape, std::vector<Filter> argument"
+ },
+ "0x1803aad40": {
+  "name": "CreateNativeObject<InstanceTypeFilter>",
+  "evidence": "make_shared, newuserdatatagged(16,127), registry metatable by type name, setmetatable(-2)"
+ },
+ "0x1803ab6b0": {
+  "name": "CreateNativeObject<NamecallFilter>",
+  "evidence": "same shape, std::string argument"
+ },
+ "0x1803ac4a0": {
+  "name": "CreateNativeObject<NotFilter>",
+  "evidence": "same shape, Filter argument"
+ },
+ "0x1803acd60": {
+  "name": "PushLuaStateProxy",
+  "evidence": "(L, lua_State* thread): make_shared object with type byte 4 (LuaStateProxy), lua_newuserdatatagged(16,127), registry metatable"
+ },
+ "0x1803b0d50": {
+  "name": "CreateNativeObject<TypeFilter>",
+  "evidence": "same shape, (std::string, int)"
+ },
+ "0x1803b17b0": {
+  "name": "CreateNativeObject<UserdataTypeFilter>",
+  "evidence": "same shape, (std::string, int)"
+ },
+ "0x1803b1ee0": {
+  "name": "PushProtoProxy",
+  "evidence": "(L, Proto*, Closure*): allocates a NativeObject with type byte 3, lua_newuserdatatagged with tag 0x7F, sets its metatable. Used by getproto and getprotos."
+ },
+ "0x1803b2d30": {
+  "name": "Objects::WebSocket::Connect",
+  "evidence": "called on the fresh WebSocket after url assign with a weak_ptr to itself; returns std::expected<void,std::string> (string at +0, has_value bool at +0x20) whose error feeds WebSocketConnectResult::error"
+ },
+ "0x1803b4c20": {
+  "name": "std::vector<std::weak_ptr<Objects::WebSocket>>::_Emplace_reallocate",
+  "evidence": "slow path of push_back into global vector at 0x18098D0B8 under mutex 0x18098D030"
+ },
+ "0x1803b6730": {
+  "name": "ClosureCollector::PushObject",
+  "evidence": "(this unused, L, GCObject*): grows stack via luaD_reallocstack when needed, writes gco with tt = gco->tt at top, top++"
+ },
+ "0x1803b6810": {
+  "name": "ClosureSecurity::IsExecutorClosure",
+  "evidence": "called on singleton 0x18099F350 for each CallInfo closure in checkcallstack and in checkclosure"
+ },
+ "0x1803b68c0": {
+  "name": "Security::ElevateProto",
+  "evidence": "writes encoded pointer &unk_180982778 into proto+0x18 then recurses over p->p[0..sizep)"
+ },
+ "0x1803b6d20": {
+  "name": "Security::SetIdentity",
+  "evidence": "(this, L, identity, updateContext, keepFlag40): writes ExtraSpace identity (+0x40) and capabilities (+0x38) from an identity table (8 -> 0x203FFFFFFFFFFF3F) and optionally the Roblox thread context. this is the 1 byte singleton at 0x18099F348 and is unused."
+ },
+ "0x1803b8aa0": {
+  "name": "Yielder::Yield",
+  "evidence": "(this, L, std::function<void(const std::shared_ptr<ActiveYieldRequest>&)>): lua_pushthread, lua_ref, make_shared<ActiveYieldRequest>, mutex-guarded queue push"
+ },
+ "0x1803b9aa0": {
+  "name": "cpr::Session::Session",
+  "evidence": "ctor on 0x188-byte stack object in request lambda"
+ },
+ "0x1803ba500": {
+  "name": "cpr::Session::Delete",
+  "evidence": "selected when method == 'delete'"
+ },
+ "0x1803ba5b0": {
+  "name": "cpr::Session::Get",
+  "evidence": "selected when method == 'get'"
+ },
+ "0x1803ba660": {
+  "name": "cpr::Session::Head",
+  "evidence": "selected when method == 'head'"
+ },
+ "0x1803ba6c0": {
+  "name": "cpr::Session::Options",
+  "evidence": "selected when method == 'options'"
+ },
+ "0x1803ba720": {
+  "name": "cpr::Session::Patch",
+  "evidence": "selected when method == 'patch'"
+ },
+ "0x1803ba780": {
+  "name": "cpr::Session::Post",
+  "evidence": "selected when method == 'post'"
+ },
+ "0x1803ba830": {
+  "name": "cpr::Session::Put",
+  "evidence": "selected when method == 'put'"
+ },
+ "0x1803ba9a0": {
+  "name": "cpr::Session::SetBody",
+  "evidence": "takes cpr::Body built from captured body"
+ },
+ "0x1803baa40": {
+  "name": "cpr::Session::SetCookies",
+  "evidence": "takes captured cpr::Cookies"
+ },
+ "0x1803bab20": {
+  "name": "cpr::Session::SetHeader",
+  "evidence": "takes captured cpr::Header"
+ },
+ "0x1803bab80": {
+  "name": "cpr::Session::SetUrl",
+  "evidence": "takes cpr::Url (StringHolder) built from captured url"
+ },
+ "0x1803bcd30": {
+  "name": "cpr::Cookies::push_back",
+  "evidence": "appends cpr::Cookie {name,value,domain '',includeSubdomains false,path '/',httpsOnly false,expires 0}"
+ },
+ "0x1803c0cd0": {
+  "name": "ZSTD_DStreamOutSize",
+  "evidence": "returns 0x20000"
+ },
+ "0x1803c0d90": {
+  "name": "ZSTD_createDCtx",
+  "evidence": "allocates and initialises a DCtx; NULL -> 'failed to alloc ctx'"
+ },
+ "0x1803c0f80": {
+  "name": "ZSTD_decompress",
+  "evidence": "(dst, dstSize, src+8, size-8) with dstSize read from bytes 4..8"
+ },
+ "0x1803c2310": {
+  "name": "ZSTD_decompressStream",
+  "evidence": "(dctx, &out, &in) loop body in zstddecompress"
+ },
+ "0x1803c3650": {
+  "name": "ZSTD_freeDCtx",
+  "evidence": "unique_ptr deleter"
+ },
+ "0x1803c37a0": {
+  "name": "ZSTD_getFrameContentSize",
+  "evidence": "frame header parse with legacy magic checks"
+ },
+ "0x1803c5480": {
+  "name": "ZSTD_compress",
+  "evidence": "(dst, cap, src, size, level)"
+ },
+ "0x1803c5c80": {
+  "name": "ZSTD_compressBound",
+  "evidence": "srcSize + srcSize/256 + margin, error above max"
+ },
+ "0x1803c7a90": {
+  "name": "ZSTD_maxCLevel",
+  "evidence": "returns 22"
+ },
+ "0x1803c7aa0": {
+  "name": "ZSTD_minCLevel",
+  "evidence": "returns -131072 (-ZSTD_TARGETLENGTH_MAX)"
+ },
+ "0x1803c9650": {
+  "name": "ZSTD_getErrorName",
+  "evidence": "maps error code to string table, result passed to luaL_errorL"
+ },
+ "0x1803c9670": {
+  "name": "ZSTD_isError",
+  "evidence": "code > (size_t)-ZSTD_error_maxCode"
+ },
+ "0x18042b4e0": {
+  "name": "XXH32",
+  "evidence": "(data, size, 42) on the decoded RSB1 buffer; result discarded"
+ },
+ "0x18042b660": {
+  "name": "LZ4_compressBound",
+  "evidence": "(int) returning isize + isize/255 + 16, 0 above LZ4_MAX_INPUT_SIZE"
+ },
+ "0x18042b6a0": {
+  "name": "LZ4_compress_default",
+  "evidence": "(src, dst, srcSize, dstCapacity) wrapper with acceleration 1"
+ },
+ "0x18042d6a0": {
+  "name": "LZ4_decompress_safe",
+  "evidence": "(src, dst, compressedSize, dstCapacity); negative -> 'failed to decompress'"
+ },
+ "0x180454730": {
+  "name": "EVP_Digest",
+  "evidence": "same as names_closures.json; (data, count, md_out, &size, type, NULL) in hash_hex"
+ },
+ "0x180456c80": {
+  "name": "EVP_sha1",
+  "evidence": "EVP_MD NID 64"
+ },
+ "0x180456c90": {
+  "name": "EVP_sha224",
+  "evidence": "EVP_MD NID 675"
+ },
+ "0x180456ca0": {
+  "name": "EVP_sha256",
+  "evidence": "EVP_MD NID 672"
+ },
+ "0x180456cb0": {
+  "name": "EVP_sha384",
+  "evidence": "EVP_MD NID 673; same as names_closures.json"
+ },
+ "0x180456cc0": {
+  "name": "EVP_sha3_224",
+  "evidence": "EVP_MD NID 1096"
+ },
+ "0x180456cd0": {
+  "name": "EVP_sha3_256",
+  "evidence": "EVP_MD NID 1097"
+ },
+ "0x180456ce0": {
+  "name": "EVP_sha3_384",
+  "evidence": "EVP_MD NID 1098"
+ },
+ "0x180456cf0": {
+  "name": "EVP_sha3_512",
+  "evidence": "EVP_MD NID 1099"
+ },
+ "0x180456d00": {
+  "name": "EVP_sha512",
+  "evidence": "EVP_MD NID 674"
+ },
+ "0x180457140": {
+  "name": "EVP_CIPHER_CTX_ctrl",
+  "evidence": "ctrl dispatcher; GCM SET_IVLEN 9, GET_TAG 16, SET_TAG 17"
+ },
+ "0x1804579d0": {
+  "name": "EVP_CIPHER_CTX_free",
+  "evidence": "reset + free; paired with every _new"
+ },
+ "0x180457a30": {
+  "name": "EVP_CIPHER_CTX_new",
+  "evidence": "zero-allocates ctx; NULL -> 'cipher is not available'"
+ },
+ "0x180457be0": {
+  "name": "EVP_CIPHER_CTX_set_key_length",
+  "evidence": "called only for non-AES (Blowfish) modes with the decoded key length"
+ },
+ "0x1804580b0": {
+  "name": "EVP_DecryptFinal_ex",
+  "evidence": "final block; failure -> 'decryption failed'"
+ },
+ "0x180458420": {
+  "name": "EVP_DecryptInit_ex",
+  "evidence": "thunk into cipher init with enc = 0"
+ },
+ "0x180458450": {
+  "name": "EVP_DecryptUpdate",
+  "evidence": "OpenSSL error strings for decrypt update"
+ },
+ "0x1804588d0": {
+  "name": "EVP_EncryptFinal_ex",
+  "evidence": "final block after update"
+ },
+ "0x180458b30": {
+  "name": "EVP_EncryptInit_ex",
+  "evidence": "thunk into cipher init with enc = 1"
+ },
+ "0x180458b90": {
+  "name": "EVP_EncryptUpdate",
+  "evidence": "OpenSSL error strings 'EVP_EncryptUpdate' / invalid operation"
+ },
+ "0x18045d060": {
+  "name": "EVP_aes_128_cbc",
+  "evidence": "returns static EVP_CIPHER whose nid field is 419"
+ },
+ "0x18045d0c0": {
+  "name": "EVP_aes_128_cfb128",
+  "evidence": "returns static EVP_CIPHER whose nid field is 421"
+ },
+ "0x18045d100": {
+  "name": "EVP_aes_128_ctr",
+  "evidence": "returns static EVP_CIPHER whose nid field is 904"
+ },
+ "0x18045d120": {
+  "name": "EVP_aes_128_ecb",
+  "evidence": "returns static EVP_CIPHER whose nid field is 418"
+ },
+ "0x18045d140": {
+  "name": "EVP_aes_128_gcm",
+  "evidence": "returns static EVP_CIPHER whose nid field is 895"
+ },
+ "0x18045d180": {
+  "name": "EVP_aes_128_ofb",
+  "evidence": "returns static EVP_CIPHER whose nid field is 420"
+ },
+ "0x18045d1e0": {
+  "name": "EVP_aes_192_cbc",
+  "evidence": "returns static EVP_CIPHER whose nid field is 423"
+ },
+ "0x18045d240": {
+  "name": "EVP_aes_192_cfb128",
+  "evidence": "returns static EVP_CIPHER whose nid field is 425"
+ },
+ "0x18045d280": {
+  "name": "EVP_aes_192_ctr",
+  "evidence": "returns static EVP_CIPHER whose nid field is 905"
+ },
+ "0x18045d2a0": {
+  "name": "EVP_aes_192_ecb",
+  "evidence": "returns static EVP_CIPHER whose nid field is 422"
+ },
+ "0x18045d2c0": {
+  "name": "EVP_aes_192_gcm",
+  "evidence": "returns static EVP_CIPHER whose nid field is 898"
+ },
+ "0x18045d300": {
+  "name": "EVP_aes_192_ofb",
+  "evidence": "returns static EVP_CIPHER whose nid field is 424"
+ },
+ "0x18045d340": {
+  "name": "EVP_aes_256_cbc",
+  "evidence": "returns static EVP_CIPHER whose nid field is 427"
+ },
+ "0x18045d3a0": {
+  "name": "EVP_aes_256_cfb128",
+  "evidence": "returns static EVP_CIPHER whose nid field is 429"
+ },
+ "0x18045d3e0": {
+  "name": "EVP_aes_256_ctr",
+  "evidence": "returns static EVP_CIPHER whose nid field is 906"
+ },
+ "0x18045d400": {
+  "name": "EVP_aes_256_ecb",
+  "evidence": "returns static EVP_CIPHER whose nid field is 426"
+ },
+ "0x18045d420": {
+  "name": "EVP_aes_256_gcm",
+  "evidence": "returns static EVP_CIPHER whose nid field is 901"
+ },
+ "0x18045d460": {
+  "name": "EVP_aes_256_ofb",
+  "evidence": "returns static EVP_CIPHER whose nid field is 428"
+ },
+ "0x18045d9d0": {
+  "name": "OSSL_PROVIDER_load",
+  "evidence": "(NULL, 'legacy') in a function-local static before Blowfish getters"
+ },
+ "0x18045df10": {
+  "name": "EVP_bf_cbc",
+  "evidence": "returns static EVP_CIPHER whose nid field is 91"
+ },
+ "0x18045df20": {
+  "name": "EVP_bf_cfb64",
+  "evidence": "returns static EVP_CIPHER whose nid field is 93"
+ },
+ "0x18045df30": {
+  "name": "EVP_bf_ecb",
+  "evidence": "returns static EVP_CIPHER whose nid field is 92"
+ },
+ "0x18045df40": {
+  "name": "EVP_bf_ofb",
+  "evidence": "returns static EVP_CIPHER whose nid field is 94"
+ },
+ "0x18045df50": {
+  "name": "RAND_bytes",
+  "evidence": "(buf, int num) returning 1 on success; 'RAND_bytes failed' / 'failed to generate iv' branches"
+ },
+ "0x18045f7f0": {
+  "name": "HMAC",
+  "evidence": "(md, key, keylen, data, datalen, out, &outlen); NULL result -> 'hmac failed'"
+ },
+ "0x18045ffd0": {
+  "name": "EVP_md5",
+  "evidence": "returns EVP_MD with NID 4"
+ },
+ "0x180678120": {
+  "name": "operator delete(void*, size_t)",
+  "evidence": "called from string/vector tidy"
+ },
+ "0x18067824c": {
+  "name": "operator new",
+  "evidence": "new handler loop, _callnewh"
+ },
+ "0x1806786f4": {
+  "name": "operator new(size_t, std::align_val_t)",
+  "evidence": "called with 0x440, 0x40"
+ },
+ "0x18067a7d0": {
+  "name": "__std_find_end_1",
+  "evidence": "vectorized helper reached from string::rfind(\"..\", 0)"
+ },
+ "0x18067aa40": {
+  "name": "__std_search_1",
+  "evidence": "(first, last, needle, count) returning first match or last; std::string::find(prefix) == 0 tests for DFInt/DFFlag/SFlag/FInt/FFlag"
+ },
+ "0x18067b9b8": {
+  "name": "__std_fs_remove",
+  "evidence": "returns {removed, error}; caller throws 'remove'"
+ },
+ "0x180999d88": {
+  "name": "g_robloxBase",
+  "evidence": "Data. Roblox module base added to every RVA constant."
+ },
+ "0x18099f330": {
+  "name": "Console::instance",
+  "evidence": "Data. Console singleton used by printuserdatatag."
+ },
+ "0x18099f338": {
+  "name": "activeClosureCollector",
+  "evidence": "Data. Lazily created 1 byte object passed to sub_180323790 by getproto(..., true)."
+ },
+ "0x18099f340": {
+  "name": "RuntimeState::instance",
+  "evidence": "Data. Lazily created 0x4C0 byte singleton pointer."
+ },
+ "0x18099f348": {
+  "name": "Security::instance",
+  "evidence": "Data. Lazily created 1 byte singleton pointer passed as this to Security::SetIdentity."
+ }
+}
